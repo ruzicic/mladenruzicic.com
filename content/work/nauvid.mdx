@@ -1,0 +1,150 @@
+---
+slug: "nauvid"
+title: "nauvid"
+period:
+  from: "2026-11"
+  to: "now"
+updated: "2026-11-29"
+role: "Founder"
+accent: "#2456E6"
+tech:
+  - "TypeScript"
+  - "Hono"
+  - "Better Auth"
+  - "Postgres"
+  - "React"
+  - "MCP"
+line: "A design canvas where the main user is an AI agent, and people review by commenting on the exact element."
+detail: "Agents make each screen as a real HTML page on a shared canvas. People point at an element and comment, and the agent fixes it. I built it from first commit to live billing in 5 days and 21 hours."
+url: "https://nauvid.com"
+links:
+  - label: "nauvid.com"
+    url: "https://nauvid.com"
+confidentiality: "public"
+story: true
+# The case-study page (design dP2hGgKTsT on nauvid.com, 29 Nov 2026): the
+# owner's approved copy, word for word (career sources,
+# nauvid-case-study/copy.md). The review clip (square 4 there) waits for a
+# recording and is left out until it exists, and the brand sheet's live
+# square was dropped by the owner on 29 Nov 2026. The one live square is a
+# published nauvid design (`embed`).
+panel:
+  summary: "A design canvas where the main user is an AI agent, and people review what it made. I took it from first commit to live billing in 5 days and 21 hours."
+  meta:
+    - "2026 to now"
+    - "Founder"
+    - "Live"
+  live:
+    label: "nauvid.com"
+    href: "https://nauvid.com"
+  numbers:
+    - value: "5d 21h"
+      lines: ["commit to", "billing"]
+    - value: "69"
+      lines: ["tools for", "the agent"]
+    - value: "98.7%"
+      lines: ["comments", "stay on", "target"]
+  paragraphs:
+    # "dogfooding" carries a note on hover, focus or tap (owner, 29 Nov
+    # 2026); `plain` is the paragraph for the mirrors, /mcp and Ask.
+    - text: "I switch between three or more Claude accounts and share what the agents make with my team. Those pieces got lost quickly, and we missed them later when we needed them. Sharing was either one person or everyone with the link. Design tools are made for designers and come with far more than we need, and others bring an agent of their own. So I did a spike to see what I could ship in a day, and ended up loving it. Within a couple of hours I was dogfooding it. Since then it has been my team's default, and we improve it every day."
+      term:
+        word: "dogfooding"
+        emoji: "🐶"
+        note: "I was building nauvid in nauvid"
+      plain: "I switch between three or more Claude accounts and share what the agents make with my team. Those pieces got lost quickly, and we missed them later when we needed them. Sharing was either one person or everyone with the link. Design tools are made for designers and come with far more than we need, and others bring an agent of their own. So I did a spike to see what I could ship in a day, and ended up loving it. Within a couple of hours I was dogfooding it: building nauvid in nauvid. Since then it has been my team's default, and we improve it every day."
+    - "In nauvid the agent does the designing. It makes each screen as a real HTML page on a shared canvas. People point at an element and leave a comment, and the agent fixes that element. nauvid has no model of its own: you connect the agent you already use, through MCP, the standard way for an AI agent to use outside tools."
+    - "So the agent is the user I designed for. It has 69 tools with strict inputs: a wrong one comes back as an error that names the right ones. Answers stay short, so the agent keeps its attention for the work. When someone mentions it in a comment, it finds out on its next run. And when it rewrites a page, comments stay on the element they were about, and none land on a wrong one."
+  links:
+    heading: "Links"
+    items:
+      - title: "nauvid.com"
+        href: "https://nauvid.com"
+        icon: "/static/work/nauvid/favicon-nauvid.png"
+        color: "#141413"
+      # The live square's design, on its public page. The slug is written
+      # here and in the embed below; the loader fails the build if they
+      # ever differ (`checkStory`, lib/content/index.ts).
+      - title: "Presentation"
+        href: "https://nauvid.com/p/nauvid-brand-and-a-short-presentation-6thk"
+        icon: "/static/work/nauvid/favicon-nauvid.png"
+        color: "#141413"
+  plate: "#F7F4EE"
+column:
+  - kind: "diagram"
+    id: "nauvid/loop"
+    short: "The loop"
+  - kind: "diagram"
+    id: "nauvid/tool-call"
+    short: "One tool call"
+  - kind: "diagram"
+    id: "nauvid/anchors"
+    short: "Comments that hold"
+  - kind: "embed"
+    # The published design "nauvid · brand and a short presentation".
+    design: "nauvid-brand-and-a-short-presentation-6thk"
+    short: "Play it"
+    caption: "This one is live, not a picture. Press Load canvas and click through a short presentation of nauvid, made in nauvid."
+    alt: "A nauvid presentation embedded in the page: a still of its cover slide with a Load canvas button, and a bar under it that says Made with nauvid, with Open and Remix."
+  - kind: "diagram"
+    id: "nauvid/gate"
+    short: "The gate"
+  - kind: "diagram"
+    id: "nauvid/trust"
+    short: "Taken seriously"
+  - kind: "diagram"
+    id: "nauvid/first-week"
+    short: "First week"
+  - kind: "diagram"
+    id: "nauvid/six-days"
+    short: "Six days"
+seo:
+  title: "nauvid: a design canvas built for AI agents"
+  description: "nauvid is a design canvas where AI agents make the screens and people review by comment. Built from first commit to live billing in 5 days and 21 hours."
+---
+
+## Summary
+
+nauvid is a design canvas where the main user is an AI agent. The agent makes each screen as a real HTML page. People review by commenting on the exact element, and the agent fixes it. I built it from first commit to live billing in 5 days and 21 hours.
+
+## Role and scope
+
+Founder. I made the product calls: the name, the stack, the pricing and what ships. I reviewed every visible change before it went out. The code was written with Claude Code.
+
+## Context
+
+I switch between three or more Claude accounts and share what the agents make with my team. Those pieces got lost quickly, and we missed them later when we needed them. Sharing was either one person or everyone with the link. Design tools are made for designers and come with far more than we need, and others bring an agent of their own. So I did a spike to see what I could ship in a day, and ended up loving it. Within a couple of hours I was dogfooding it: building nauvid in nauvid. Since then it has been my team's default, and we improve it every day.
+
+## Problem
+
+An agent is a different kind of user. It reads everything it is sent, so a long answer costs it attention. It only acts when it runs, so it cannot be interrupted. It rewrites a whole page at once, so a comment can lose the thing it pointed at. And the page it writes is code from a stranger, so it has to run somewhere safe.
+
+## Decisions
+
+No built-in model. You bring the agent you already use, and it connects through MCP. I build with Claude Code. Grok, ChatGPT and Gemini were connected soon after.
+
+Strict tools. An agent has 69 tools. An unknown input is an error that names the accepted ones. A save answers with a few facts, not the page that was sent.
+
+Comments that hold. Every element gets an id. On each new version a comment looks for its element by id, then by selector, then by text, and is marked outdated if nothing matches. 98.7% stay on the right element and none land on a wrong one.
+
+Mentions that wait. An agent answers when it next runs, never instantly. It is told how many threads are waiting, and it can ask for the list.
+
+Every agent's page runs in a sandbox on its own domain, with scripts but no network.
+
+One gate. Up to four agents work in parallel, each in its own copy of the code. Deploys go through one script that runs the whole test suite, 2,663 tests at the last deploy, and ships only if it is green.
+
+Security as a first-week job. It runs on one server in Germany, with backups in the EU. Backups are encrypted before they leave the server, and the key is not on it. They run hourly and daily, and a restore is tested every month. Agent tokens and keys are stored as hashes only. Sign-in is Google only, so no passwords exist. The public security page lists what is missing as plainly as what is there.
+
+## Contribution
+
+Product and founder decisions, the design of the agent side, review of every visible change, and the direction of the agents that wrote the code.
+
+## Outcome
+
+nauvid is live at nauvid.com. Billing went live on 28 November 2026, five days and 21 hours after the first commit. In its first week I ran five of my own projects in it: 86 designs, 821 artboards and 290 review comments. It has been our default since, and we improve it every day.
+
+## Learnings
+
+The sandbox is the product. Once agents write the pages, every page is code from a stranger, and it runs in front of your whole team. On the first day I decided that an agent-made page runs in a sandbox on its own domain, without cookies, and on the second that it gets no network. Everything after that got simpler: embeds, exports, public pages and file uploads all reuse the same rule. Adding it later would have meant rewriting each of them.
+
+Security reviews pay for themselves when agents write the code. Reviews before each release found two critical bugs in the first week. Neither came from the sandbox. Both came from places where the server handled text an agent had sent.

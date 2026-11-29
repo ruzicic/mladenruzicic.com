@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
-import { expect, test } from "@playwright/test"
 
 import nextConfig from "../next.config"
+import { expect, test } from "./fixtures"
 import { STORY_SLUGS } from "./helpers"
 
 /**

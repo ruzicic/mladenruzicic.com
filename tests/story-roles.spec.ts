@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { expect, test, type Page } from "@playwright/test"
 import matter from "gray-matter"
 
+import { expect, test, type Page } from "./fixtures"
 import { gotoReady } from "./helpers"
 
 /**

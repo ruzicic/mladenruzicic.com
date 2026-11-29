@@ -33,14 +33,31 @@ export async function generateMetadata({
   const { slug } = await params
   const story = getStory(slug)
   if (!story) return {}
-  return pageMetadata({
-    title: story.seo.title ?? story.title,
-    description: story.seo.description,
-    path: `/work/${story.slug}`,
-    // `article:modified_time`: the same date as the sitemap's `<lastmod>`
-    // and the Article's `dateModified`. No publish date: none is known.
-    modified: story.updated ?? LAST_UPDATED,
-  })
+  return {
+    ...pageMetadata({
+      title: story.seo.title ?? story.title,
+      description: story.seo.description,
+      path: `/work/${story.slug}`,
+      // `article:modified_time`: the same date as the sitemap's `<lastmod>`
+      // and the Article's `dateModified`. No publish date: none is known.
+      modified: story.updated ?? LAST_UPDATED,
+    }),
+    // The product's tile as the tab icon (owner, 29 Nov 2026), in the
+    // place of the site's `icon.svg` and `icon1.png`; the root
+    // `favicon.ico` stays, as on every page (`./tab-icon.svg/route.ts`).
+    icons: {
+      icon: [
+        {
+          url: `/work/${story.slug}/tab-icon.svg`,
+          type: "image/svg+xml",
+          sizes: "any",
+        },
+      ],
+      // `icons` replaces the root's whole set: the home-screen icon stays
+      // the site's own.
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    },
+  }
 }
 
 /**

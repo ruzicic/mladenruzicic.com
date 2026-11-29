@@ -29,11 +29,12 @@ export type PersonId = string
 
 /**
  * Every `content/work/*.mdx` slug: the `slug` enum of the front matter, so a
- * new `.mdx` fails the build until it is added here. Only the nine
+ * new `.mdx` fails the build until it is added here. Only the ten
  * `STORY_SLUGS` have pages; `proxy.ts` answers every other `/work/<slug>`
  * with a 404 (the old ones redirect, `next.config.ts`).
  */
 const WORK_SLUGS = [
+  "nauvid",
   "zf-scalar",
   "shopify",
   "hegias",
@@ -195,12 +196,54 @@ const storyDiagramSchema = z.object({
   short: plain.optional(),
 })
 
+/**
+ * A published nauvid design, live in the square (nauvid, 29 Nov 2026): an
+ * `<iframe>` of nauvid's own embed, which shows a still and a "Load canvas"
+ * button until the visitor presses it, with nauvid's bar ("Made with
+ * nauvid", Open, Remix) at its foot. It plays the design's prototype from
+ * its first screen. Content gives the design's public slug;
+ * `nauvidEmbedUrl` builds the address. Readers that cannot frame it (the
+ * mirrors, `llms-full.txt`, `/mcp`, JSON-LD, Ask) get a line with its
+ * public page instead, `nauvidPageUrl`.
+ */
+const storyEmbedSchema = z.object({
+  kind: z.literal("embed"),
+  /** The design's slug on nauvid.com (`/p/<slug>`, `/embed/<slug>`). */
+  design: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "expected a slug"),
+  caption: plain,
+  /** The frame's `title`: what is in it, in a sentence. */
+  alt: plain,
+  short: plain.optional(),
+})
+
 export const storyItemSchema = z.discriminatedUnion("kind", [
   storyImageSchema,
   storyClipSchema,
   storyDiagramSchema,
+  storyEmbedSchema,
 ])
 export type StoryItem = z.infer<typeof storyItemSchema>
+export type StoryEmbed = Extract<StoryItem, { kind: "embed" }>
+
+const NAUVID = "https://nauvid.com"
+
+/**
+ * The embed's address, as nauvid's embed dialog builds it: the prototype
+ * (`play=1`), loaded only on the visitor's click (`load=click`), in the
+ * light theme.
+ */
+export function nauvidEmbedUrl(item: StoryEmbed): string {
+  const q = new URLSearchParams()
+  q.set("play", "1")
+  q.set("load", "click")
+  q.set("theme", "light")
+  return `${NAUVID}/embed/${item.design}?${q.toString()}`
+}
+
+/** The design's public page on nauvid.com, for readers that cannot frame it. */
+export function nauvidPageUrl(item: StoryEmbed): string {
+  return `${NAUVID}/p/${item.design}`
+}
 
 /**
  * One role in a story's timeline (`panel.timeline`): its dates, its title and
@@ -219,6 +262,35 @@ export const storyRoleSchema = z.object({
     .max(2),
 })
 export type StoryRole = z.infer<typeof storyRoleSchema>
+
+/**
+ * A panel paragraph: plain words, or plain words with one annotated term
+ * (nauvid, 29 Nov 2026: "dogfooding", with a note on hover, focus or tap).
+ * `text` is the page's paragraph and holds `term.word` once; `term.emoji`,
+ * decorative, follows the word. `plain` is the same paragraph for readers
+ * that show no note (the mirrors, `llms-full.txt`, `/mcp`, Ask), with the
+ * note's meaning written into the words.
+ */
+const annotatedParagraphSchema = z
+  .object({
+    text: plain,
+    term: z.object({
+      word: plain,
+      note: plain,
+      emoji: z.string().min(1).max(8).optional(),
+    }),
+    plain,
+  })
+  .refine((p) => p.text.split(p.term.word).length === 2, {
+    message: "`text` holds `term.word` exactly once",
+  })
+const storyParagraphSchema = z.union([plain, annotatedParagraphSchema])
+export type StoryParagraph = z.infer<typeof storyParagraphSchema>
+
+/** A panel paragraph as plain text, for every reader but the page. */
+export function paragraphText(p: StoryParagraph): string {
+  return typeof p === "string" ? p : p.plain
+}
 
 export const storyPanelSchema = z
   .object({
@@ -245,7 +317,7 @@ export const storyPanelSchema = z
      */
     numbersAsOf: plain.optional(),
     /** Three to four paragraphs at most (the owner's words). */
-    paragraphs: z.array(plain).min(1).max(4).optional(),
+    paragraphs: z.array(storyParagraphSchema).min(1).max(4).optional(),
     /**
      * The roles, oldest first, in place of the paragraphs: a story has one or
      * the other (`StoryRoles`).

@@ -98,6 +98,67 @@ Ugly markets are good markets. Domains with legal language, fragmented sources a
 
 Building the product is the easy half. Distribution, pricing and the conversation with a sceptical SME are the half that decides whether any of it matters, a lesson earlier projects taught me more expensively. (source: /work/tenderlift)
 
+#### nauvid
+
+- Status: Live. Years: 2026. His own. (source: /work#nauvid)
+- In the list: "A design canvas for AI agents, reviewed by people." (source: /work#nauvid)
+- In "Recent work", nauvid: A design canvas for AI agents, reviewed by people (source: /#recent-work)
+- Website (nauvid): https://nauvid.com (source: /work#nauvid)
+
+Case study page: /work/nauvid (source: /work/nauvid)
+
+- Role: Founder. (source: /work/nauvid)
+- When: November 2026 to now. (source: /work/nauvid)
+- In one line: A design canvas where the main user is an AI agent, and people review by commenting on the exact element. (source: /work/nauvid)
+- Agents make each screen as a real HTML page on a shared canvas. People point at an element and comment, and the agent fixes it. I built it from first commit to live billing in 5 days and 21 hours. (source: /work/nauvid)
+- Live on the page, Play it: This one is live, not a picture. Press Load canvas and click through a short presentation of nauvid, made in nauvid. Public page: https://nauvid.com/p/nauvid-brand-and-a-short-presentation-6thk (source: /work/nauvid)
+
+#### Summary
+
+nauvid is a design canvas where the main user is an AI agent. The agent makes each screen as a real HTML page. People review by commenting on the exact element, and the agent fixes it. I built it from first commit to live billing in 5 days and 21 hours. (source: /work/nauvid)
+
+#### Role and scope
+
+Founder. I made the product calls: the name, the stack, the pricing and what ships. I reviewed every visible change before it went out. The code was written with Claude Code. (source: /work/nauvid)
+
+#### Context
+
+I switch between three or more Claude accounts and share what the agents make with my team. Those pieces got lost quickly, and we missed them later when we needed them. Sharing was either one person or everyone with the link. Design tools are made for designers and come with far more than we need, and others bring an agent of their own. So I did a spike to see what I could ship in a day, and ended up loving it. Within a couple of hours I was dogfooding it: building nauvid in nauvid. Since then it has been my team's default, and we improve it every day. (source: /work/nauvid)
+
+#### Problem
+
+An agent is a different kind of user. It reads everything it is sent, so a long answer costs it attention. It only acts when it runs, so it cannot be interrupted. It rewrites a whole page at once, so a comment can lose the thing it pointed at. And the page it writes is code from a stranger, so it has to run somewhere safe. (source: /work/nauvid)
+
+#### Decisions
+
+No built-in model. You bring the agent you already use, and it connects through MCP. I build with Claude Code. Grok, ChatGPT and Gemini were connected soon after. (source: /work/nauvid)
+
+Strict tools. An agent has 69 tools. An unknown input is an error that names the accepted ones. A save answers with a few facts, not the page that was sent. (source: /work/nauvid)
+
+Comments that hold. Every element gets an id. On each new version a comment looks for its element by id, then by selector, then by text, and is marked outdated if nothing matches. 98.7% stay on the right element and none land on a wrong one. (source: /work/nauvid)
+
+Mentions that wait. An agent answers when it next runs, never instantly. It is told how many threads are waiting, and it can ask for the list. (source: /work/nauvid)
+
+Every agent's page runs in a sandbox on its own domain, with scripts but no network. (source: /work/nauvid)
+
+One gate. Up to four agents work in parallel, each in its own copy of the code. Deploys go through one script that runs the whole test suite, 2,663 tests at the last deploy, and ships only if it is green. (source: /work/nauvid)
+
+Security as a first-week job. It runs on one server in Germany, with backups in the EU. Backups are encrypted before they leave the server, and the key is not on it. They run hourly and daily, and a restore is tested every month. Agent tokens and keys are stored as hashes only. Sign-in is Google only, so no passwords exist. The public security page lists what is missing as plainly as what is there. (source: /work/nauvid)
+
+#### Contribution
+
+Product and founder decisions, the design of the agent side, review of every visible change, and the direction of the agents that wrote the code. (source: /work/nauvid)
+
+#### Outcome
+
+nauvid is live at nauvid.com. Billing went live on 28 November 2026, five days and 21 hours after the first commit. In its first week I ran five of my own projects in it: 86 designs, 821 artboards and 290 review comments. It has been our default since, and we improve it every day. (source: /work/nauvid)
+
+#### Learnings
+
+The sandbox is the product. Once agents write the pages, every page is code from a stranger, and it runs in front of your whole team. On the first day I decided that an agent-made page runs in a sandbox on its own domain, without cookies, and on the second that it gets no network. Everything after that got simpler: embeds, exports, public pages and file uploads all reuse the same rule. Adding it later would have meant rewriting each of them. (source: /work/nauvid)
+
+Security reviews pay for themselves when agents write the code. Reviews before each release found two critical bugs in the first week. Neither came from the sandbox. Both came from places where the server handled text an agent had sent. (source: /work/nauvid)
+
 #### Zarez
 
 - Status: Live. Years: 2026. His own. (source: /work#zarez)
@@ -401,8 +462,6 @@ Developer experience is product work. It has users, a roadmap, competitors (the 
 - In the list: "Shipped Shop Minis from 0." (source: /work#shopify)
 - What it is: Built Shop Minis from zero. (source: /)
 - On the home page, about Shopify: "Two years on the Shop app. I helped build Shop Minis from zero, with the best product people I ever worked with." (SHOP APP · 30M+ MONTHLY USERS) (source: /)
-- In "Recent work", Shop Minis: Small apps inside Shopify's Shop app, built from zero with ten partners (2021 to 2023) (source: /#recent-work)
-- Two years on Shopify's Shop app. I helped build Shop Minis from zero, with the first ten partners, alongside the best product people I ever worked with. Facts: 2021 to 2023; Shop app · 30M+ monthly users. (source: /#recent-work)
 - Shop Minis: Small apps inside Shopify's Shop app, built from zero with ten partners (source: /)
 - On his CV (2021 to 2023): Senior Software Engineer. Shop app. Helped build Shop Minis from zero. (source: /about)
 
@@ -759,6 +818,9 @@ The only links an answer may point to, one per line: `- <href> | <label> | <what
 - /work#tenderlift | TenderLift in the list | Its row in the list of work he has put real time into.
 - https://tenderlift.ch | tenderlift.ch | TenderLift's own website
 - /work/tenderlift | TenderLift case study | Swiss public-procurement intelligence for supplier-side SMEs: find, assess and win relevant tenders.
+- /work#nauvid | nauvid in the list | Its row in the list of work he has put real time into.
+- https://nauvid.com | nauvid.com | nauvid's own website
+- /work/nauvid | nauvid case study | A design canvas where the main user is an AI agent, and people review by commenting on the exact element.
 - /work#zarez | Zarez in the list | Its row in the list of work he has put real time into.
 - https://zarez.rs | zarez.rs | Zarez's own website
 - /work/zarez | Zarez case study | A spelling checker for Serbian, in Latin and Cyrillic.

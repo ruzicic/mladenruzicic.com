@@ -23,9 +23,10 @@ import { TESTIMONIALS } from "@/content/testimonials"
 /* The site map                                                               */
 /* -------------------------------------------------------------------------- */
 
-/** The nine case studies with a page of their own (PLAN.md §1, plus Panciona, HEGIAS and WolkAbout). */
+/** The ten case studies with a page of their own (PLAN.md §1, plus Panciona, HEGIAS, WolkAbout and, since 29 Nov 2026, nauvid). */
 export const STORY_SLUGS = [
   "tenderlift",
+  "nauvid",
   "studenti-rs",
   "fontalternatives",
   "zarez",
@@ -59,7 +60,7 @@ export const PAGES = [
 /* -------------------------------------------------------------------------- */
 
 export interface StoryColumnItem {
-  kind: "image" | "clip" | "diagram"
+  kind: "image" | "clip" | "diagram" | "embed"
   src?: string
   poster?: string
 }

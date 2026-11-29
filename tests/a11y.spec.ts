@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright"
-import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { ASK } from "@/content/ask"
 
+import { expect, test, type Locator, type Page } from "./fixtures"
 import { gotoReady, LIST, LIST_ROWS, LIST_TOGGLE, PAGES } from "./helpers"
 
 /**
@@ -81,7 +81,10 @@ async function audit(
   label: string,
   { exclude = [] as string[] } = {}
 ) {
-  let builder = new AxeBuilder({ page }).withTags(TAGS)
+  // A live nauvid design (`embed`, /work/nauvid) is nauvid.com's own page
+  // in a frame: its contents are that site's to audit, not this one's
+  // (the frame's title is checked in tests/story-embed.spec.ts).
+  let builder = new AxeBuilder({ page }).withTags(TAGS).exclude(".cs-embed")
   for (const sel of exclude) builder = builder.exclude(sel)
   const results = await builder.analyze()
   for (const v of results.violations) {

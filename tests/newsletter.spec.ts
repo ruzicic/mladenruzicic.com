@@ -1,8 +1,7 @@
-import { expect, test, type Page, type Request } from "@playwright/test"
-
 import { TURNSTILE_FIELD } from "@/lib/newsletter/protocol"
 import { SITE } from "@/content/site"
 
+import { expect, test, type Page, type Request } from "./fixtures"
 import { escapeRe, gotoReady } from "./helpers"
 
 /**

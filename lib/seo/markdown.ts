@@ -14,7 +14,6 @@ import {
   getSite,
   getStories,
   getStory,
-  getStripRest,
   getTestimonial,
   getTestimonialPile,
   getWorkBySlug,
@@ -23,6 +22,8 @@ import {
 import { dropPlaceholderLines } from "@/lib/content/placeholder"
 import {
   columnStills,
+  nauvidPageUrl,
+  paragraphText,
   type Link,
   type Product,
   type RichText,
@@ -354,7 +355,7 @@ function homeDoc(): MarkdownDoc {
       "",
       home.recentWork.cards.map((card) => {
         if (card.kind === "more")
-          return `- ${mdLink(card.title, card.link.href)}: ${card.body.replace("{n}", String(getStripRest().length))}`
+          return `- ${mdLink(card.title, card.link.href)}: ${card.body}`
         const pill = card.pill
           ? ` (${card.pill.charAt(0) + card.pill.slice(1).toLowerCase()})`
           : ""
@@ -461,6 +462,9 @@ function columnLine(item: StoryItem): string | undefined {
       if (!head && !alt) return undefined
       return `- ${head ?? "Diagram"}${alt ? ` (Diagram: ${alt})` : ""}`
     }
+    // A live nauvid design on the page; here, its public page.
+    case "embed":
+      return `- ${item.caption} (Live nauvid design: ${item.alt} Public page: ${nauvidPageUrl(item)})`
   }
 }
 
@@ -501,7 +505,7 @@ function storyPageMarkdown(entry: Story): (string | undefined)[] {
           ...(panel.numbersAsOf ? [panel.numbersAsOf, ""] : []),
         ].flat()
       : undefined,
-    ...(panel.paragraphs ?? []).flatMap((p) => [p, ""]),
+    ...(panel.paragraphs ?? []).flatMap((p) => [paragraphText(p), ""]),
     ...(panel.timeline ? rolesMarkdown(panel.timeline) : []),
     panel.links
       ? [

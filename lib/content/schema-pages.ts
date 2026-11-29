@@ -265,14 +265,14 @@ export type WorkCard = z.infer<typeof workCardSchema>
  * The last card, the end title of the reel. `title` is the plain sentence
  * that assistive technology and the markdown mirror get; if it holds " not ",
  * the card draws it as the sentence without that word plus an editor's
- * insertion of it (`EndCard` in Strip.tsx). `body` carries `{n}`: the number
- * of `/work` entries with no card in the strip, counted from content
- * (`getStripRest()`), never typed in.
+ * insertion of it (`EndCard` in Strip.tsx). `body` is one plain line, with
+ * no count (owner, 29 Nov 2026); the tiles under it are the `/work` entries
+ * with no card in the strip (`getStripRest()`).
  */
 export const moreCardSchema = z.object({
   kind: z.literal("more"),
   title: z.string().min(1),
-  body: z.string().includes("{n}"),
+  body: z.string().min(1),
   link: linkSchema,
 })
 export type MoreCard = z.infer<typeof moreCardSchema>

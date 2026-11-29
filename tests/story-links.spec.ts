@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs"
 import { join } from "node:path"
-import { expect, test } from "@playwright/test"
 
 import { MEDIA } from "@/content/media"
 
+import { expect, test } from "./fixtures"
 import { gotoReady, STORY_SLUGS, storyLinks } from "./helpers"
 
 /**

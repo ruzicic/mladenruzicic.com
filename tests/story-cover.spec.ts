@@ -1,8 +1,7 @@
-import { expect, test, type Page } from "@playwright/test"
-
 import { WORK_PAGE } from "@/content/pages/work"
 import { SITE } from "@/content/site"
 
+import { expect, test, type Page } from "./fixtures"
 import { gotoReady, STORY_SLUGS } from "./helpers"
 
 /**

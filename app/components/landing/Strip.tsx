@@ -335,17 +335,11 @@ function Card({
 }
 
 /**
- * At most this many credit tiles, then "+n": one row on phones, two on
- * desktop. landing.css hides the tiles past these (`.lc-end-credits`).
- */
-const CREDITS = { phone: 6, desktop: 32 }
-
-/**
  * The last card, the end title of the reel: "That's all, folks!" with an
  * editor's insertion putting NOT into it. The whole card is one link to
  * `/work`. Its heading is the plain sentence (`card.title`); the drawn line
- * is `aria-hidden`. Under it, how many entries the strip left out (counted
- * from content), their tiles as credits, and the `Button` as the visual of
+ * is `aria-hidden`. Under it, one line, the tiles of every entry the strip
+ * left out (from content) as credits, and the `Button` as the visual of
  * the card's own link (a `span`, so there is no link inside the link).
  *
  * Nothing moves when it comes into focus: the only motion is the button's
@@ -353,17 +347,12 @@ const CREDITS = { phone: 6, desktop: 32 }
  */
 function EndCard({ card }: { card: MoreCard }) {
   const { link } = card
-  const rest = getStripRest()
-  const body = card.body.replace("{n}", String(rest.length))
-  const credits = rest.flatMap((row) => {
+  // Every /work entry with no card here, in /work order, all of them
+  // (owner, 29 Nov 2026: none left out behind a "+n").
+  const credits = getStripRest().flatMap((row) => {
     const mark = getProductMark(row.ref)
     return mark ? [mark] : []
   })
-  // Past the limit, the last place goes to "+n" (CSS hides the extra tiles).
-  const over = (max: number) =>
-    credits.length > max + 1 ? credits.length - max : 0
-  const phoneMore = over(CREDITS.phone)
-  const deskMore = over(CREDITS.desktop)
 
   // "That's not all, folks!" is drawn as "That's", the caret, "all, folks!",
   // with "not" set above the caret. Any other title is drawn as it is.
@@ -402,14 +391,9 @@ function EndCard({ card }: { card: MoreCard }) {
             )}
           </span>
         </h3>
-        <p className="lc-end-body">{body}</p>
+        <p className="lc-end-body">{card.body}</p>
         {credits.length ? (
-          <span
-            aria-hidden="true"
-            className="lc-end-credits"
-            data-cut-phone={phoneMore ? "" : undefined}
-            data-cut-desk={deskMore ? "" : undefined}
-          >
+          <span aria-hidden="true" className="lc-end-credits">
             {credits.map((mark) => (
               <ProductTile
                 key={mark.slug}
@@ -417,16 +401,6 @@ function EndCard({ card }: { card: MoreCard }) {
                 className="lc-end-tile"
               />
             ))}
-            {phoneMore ? (
-              <span className="lc-end-more" data-for="phone">
-                +{phoneMore}
-              </span>
-            ) : null}
-            {deskMore ? (
-              <span className="lc-end-more" data-for="desk">
-                +{deskMore}
-              </span>
-            ) : null}
           </span>
         ) : null}
       </div>

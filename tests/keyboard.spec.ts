@@ -1,5 +1,3 @@
-import { expect, test, type Page } from "@playwright/test"
-
 import { ASK } from "@/content/ask"
 import { HOME } from "@/content/pages/home"
 import { MENTORING } from "@/content/pages/mentoring"
@@ -7,6 +5,7 @@ import { PRESS } from "@/content/pages/press"
 import { SITE } from "@/content/site"
 import { TESTIMONIALS } from "@/content/testimonials"
 
+import { expect, test, type Page } from "./fixtures"
 import {
   gotoReady,
   LIST,

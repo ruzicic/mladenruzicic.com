@@ -7,6 +7,7 @@ import { accentVars } from "./accent"
 import { BeforeAfter, Count } from "./Figures"
 import { Flow } from "./Flow"
 import { Loop } from "./Loop"
+import { Anchors, Days, Exchange, Figures, Gate, Lanes, Rows } from "./Nauvid"
 import { Pipeline } from "./Pipeline"
 import { Search } from "./Search"
 import { Confluence, Track } from "./Sources"
@@ -37,6 +38,13 @@ export const DIAGRAM_IDS = [
   "hegias/model-to-headset",
   "tenderlift/sources",
   "tenderlift/notice-to-decision",
+  "nauvid/loop",
+  "nauvid/tool-call",
+  "nauvid/anchors",
+  "nauvid/gate",
+  "nauvid/trust",
+  "nauvid/first-week",
+  "nauvid/six-days",
 ] as const
 export type DiagramId = (typeof DIAGRAM_IDS)[number]
 
@@ -53,6 +61,14 @@ function get(id: string): DiagramData {
 export function diagramText(id: string): { caption: string; alt: string } {
   const d = get(id)
   return { caption: d.caption, alt: d.alt }
+}
+
+/**
+ * Whether the diagram draws its accent in the story's colour (`accent: true`
+ * in content). The others stay ink on a story page.
+ */
+export function diagramUsesAccent(id: string): boolean {
+  return get(id).accent === true
 }
 
 function Body({ d }: { d: DiagramData }) {
@@ -73,6 +89,20 @@ function Body({ d }: { d: DiagramData }) {
       return <Confluence d={d} />
     case "track":
       return <Track d={d} />
+    case "lanes":
+      return <Lanes d={d} />
+    case "exchange":
+      return <Exchange d={d} />
+    case "anchors":
+      return <Anchors d={d} />
+    case "gate":
+      return <Gate d={d} />
+    case "rows":
+      return <Rows d={d} />
+    case "figures":
+      return <Figures d={d} />
+    case "days":
+      return <Days d={d} />
   }
 }
 

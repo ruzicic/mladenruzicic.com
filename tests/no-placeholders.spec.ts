@@ -1,6 +1,5 @@
-import { expect, test } from "@playwright/test"
-
 import { placeholderMatches } from "../lib/content/placeholder"
+import { expect, test } from "./fixtures"
 import { PAGES, STORY_SLUGS } from "./helpers"
 
 /**

@@ -367,7 +367,13 @@
   margin: 20px 0 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: min(240px, calc(100cqi / var(--cs-name-em)), 26svh);
+  /* Less a line of the foot for each number label past two lines
+     (`--cs-label-extra`, StoryCover). */
+  font-size: min(
+    240px,
+    calc(100cqi / var(--cs-name-em)),
+    calc(26svh - var(--cs-label-extra, 0) * 18px)
+  );
   line-height: 0.95;
   letter-spacing: -0.03em;
   white-space: nowrap;
@@ -549,6 +555,50 @@
     line-height: calc(24px * var(--type-scale));
     color: var(--color-ink-soft);
   }
+}
+
+/* An annotated word in a paragraph (`StoryTerm`): a dotted underline in the
+   quiet grey, not a link's solid one, and a note on hover, focus or tap. */
+.cs-term-wrap,
+.cs-term-in {
+  display: inline;
+}
+
+.cs-term {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--color-underline);
+  text-underline-offset: 4px;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover,
+  &:focus-visible,
+  &[aria-expanded="true"] {
+    text-decoration-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+/* The note: the Popover primitive's panel, made small. */
+.cs-term-tip.cs-term-tip {
+  padding: 6px 10px;
+  font-size: var(--text-small);
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 /* -------------------------------------------------------------------------
@@ -894,6 +944,26 @@
       min-width: 0;
     }
   }
+
+  /* A live nauvid design (`embed`): its square canvas plus nauvid's 36px
+     bar under it, the box nauvid's own embed code gives it
+     (padding-bottom: calc(100% + 36px)). The frame fills it. */
+  &[data-shape="embed"] {
+    display: block;
+    aspect-ratio: auto;
+    height: 0;
+    padding-bottom: calc(100% + 36px);
+    background: var(--cs-plate, var(--color-tile));
+  }
+}
+
+.cs-embed {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 /* The media box: the whole square, or the picture's own box on the plate.

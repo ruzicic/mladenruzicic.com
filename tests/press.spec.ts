@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
-import { expect, test } from "@playwright/test"
 import matter from "gray-matter"
 
 import { ABOUT } from "@/content/pages/about"
@@ -9,6 +8,7 @@ import { PRESS } from "@/content/pages/press"
 import { PRODUCTS } from "@/content/products"
 import { SITE } from "@/content/site"
 
+import { expect, test } from "./fixtures"
 import { gotoReady } from "./helpers"
 
 /**

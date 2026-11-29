@@ -1,7 +1,6 @@
-import { expect, test } from "@playwright/test"
-
 import { HOME } from "@/content/pages/home"
 
+import { expect, test } from "./fixtures"
 import { gotoReady, LIST_ROWS, LIST_TOGGLE } from "./helpers"
 
 /**

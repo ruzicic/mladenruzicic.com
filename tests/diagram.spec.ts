@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright"
-import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { DIAGRAMS } from "@/content/diagrams"
 
+import { expect, test, type Locator, type Page } from "./fixtures"
 import { gotoReady } from "./helpers"
 
 /**
@@ -23,7 +23,12 @@ import { gotoReady } from "./helpers"
 
 const PROD = !!process.env.CI || !!process.env.PLAYWRIGHT_PROD
 const IDS = [...DIAGRAMS.keys()]
-const STORY_PAGES = ["/work/studenti-rs", "/work/hegias", "/work/tenderlift"]
+const STORY_PAGES = [
+  "/work/studenti-rs",
+  "/work/hegias",
+  "/work/tenderlift",
+  "/work/nauvid",
+]
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"]
 
 /** The specimen has no site frame, so it waits for its fonts, not for the header. */

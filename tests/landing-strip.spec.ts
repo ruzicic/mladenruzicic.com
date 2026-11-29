@@ -1,8 +1,7 @@
-import { expect, test, type Locator, type Page } from "@playwright/test"
-
 import { workCardSchema } from "@/lib/content/schema-pages"
 import { HOME } from "@/content/pages/home"
 
+import { expect, test, type Locator, type Page } from "./fixtures"
 import { gotoReady, projectLinks, timedDrag, touchSwipe } from "./helpers"
 
 /**
@@ -559,6 +558,11 @@ test.describe("status pills on the strip", () => {
     const shown = await page
       .locator("[data-strip] span.lc-pill")
       .allTextContents()
-    expect(shown.map((t) => t.trim())).toEqual(["2021 TO 2023"])
+    // From content: since the Shop Minis card left the strip (owner,
+    // 29 Nov 2026), no card keeps a pill.
+    const kept = cards.flatMap((c) =>
+      c.kind === "work" && c.pill ? [c.pill] : []
+    )
+    expect(shown.map((t) => t.trim())).toEqual(kept)
   })
 })

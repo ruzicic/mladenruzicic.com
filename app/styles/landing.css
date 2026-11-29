@@ -1430,58 +1430,24 @@
   }
 }
 
-/* Credits: the tiles of what the strip left out. Two rows at most on
-   desktop, one on phones; past that, "+n" (`CREDITS` in Strip.tsx). */
+/* Credits: the tiles of every entry the strip left out, all of them
+   (owner, 29 Nov 2026), wrapping in centred rows. */
 .lc-end-credits {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
-  max-width: calc(16 * 28px + 15 * 6px);
+  max-width: calc(12em + 11 * 6px);
   margin-top: 8px;
   font-size: var(--fs-28);
 
   @media (max-width: 720px) {
     margin-top: 4px;
-
-    &[data-cut-phone] > [data-tile]:nth-child(n + 7) {
-      display: none;
-    }
-  }
-
-  @media (min-width: 721px) {
-    &[data-cut-desk] > [data-tile]:nth-child(n + 33) {
-      display: none;
-    }
   }
 }
 
 .lc-end-tile {
   margin: 0;
-}
-
-.lc-end-more {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  height: 28px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-11);
-  letter-spacing: 0.04em;
-  color: var(--color-night-soft);
-
-  @media (max-width: 720px) {
-    &[data-for="phone"] {
-      display: inline-flex;
-    }
-  }
-
-  @media (min-width: 721px) {
-    &[data-for="desk"] {
-      display: inline-flex;
-    }
-  }
 }
 
 .lc-end-btn {

@@ -1,5 +1,3 @@
-import { expect, test } from "@playwright/test"
-
 import { KIT_ENDPOINT, runSubscribe } from "@/lib/newsletter/subscribe"
 import {
   clientIp,
@@ -8,6 +6,8 @@ import {
   TURNSTILE_FIELD,
   verifyTurnstile,
 } from "@/lib/newsletter/turnstile"
+
+import { expect, test } from "./fixtures"
 
 /**
  * The newsletter's bot checks on the server (`lib/newsletter/subscribe.ts`,

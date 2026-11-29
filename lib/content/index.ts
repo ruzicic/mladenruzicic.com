@@ -23,6 +23,7 @@ import { brandOf, contrast, MIN_BRAND_CONTRAST, PAPER } from "./brand-color"
 import { findPlaceholders } from "./placeholder"
 import {
   errorPageSchema,
+  nauvidPageUrl,
   parseOrThrow,
   PRODUCT_SLUGS,
   STORY_SLUGS,
@@ -176,6 +177,19 @@ function checkStory(panel: StoryPanel, column: StoryItem[], source: string) {
   for (const id of panel.people ?? [])
     if (!PEOPLE.some((p) => p.id === id))
       fail(source, `panel.people: "${id}" is not in content/people.ts.`)
+  // A link to a nauvid design's public page names the design a live square
+  // shows (the slug is written in the link and in the embed).
+  const pages = new Set(
+    column.flatMap((item) =>
+      item.kind === "embed" ? [nauvidPageUrl(item)] : []
+    )
+  )
+  for (const link of panel.links?.items ?? [])
+    if (link.href.startsWith("https://nauvid.com/p/") && !pages.has(link.href))
+      fail(
+        source,
+        `link "${link.title}" (${link.href}) is not the public page of the design its live squares show.`
+      )
   for (const item of column) {
     if (item.kind === "image") checkMedia(item.src, source)
     if (item.kind === "clip") {
@@ -229,6 +243,11 @@ function crossCheck() {
         )
       }
       TILE_ART.set(p.slug, art.body)
+      if (p.motionTile && !existsSync(join(PUBLIC_DIR, p.motionTile)))
+        fail(
+          "content/products.ts",
+          `"${p.slug}": motionTile "${p.motionTile}" is not under public/.`
+        )
       if (p.mark.mono && !existsSync(join(PUBLIC_DIR, p.mark.mono)))
         MISSING_MARKS.push(p.mark.mono)
     }
@@ -701,6 +720,7 @@ export function getProductMark(slug: string): ProductMark | undefined {
     fg: p.fg,
     brand: brandOf(p),
     mark,
+    ...(p.motionTile ? { motion: p.motionTile } : null),
   }
 }
 

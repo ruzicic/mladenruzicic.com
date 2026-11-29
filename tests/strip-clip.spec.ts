@@ -1,8 +1,7 @@
-import { expect, test, type Page } from "@playwright/test"
-
 import type { CardClip, WorkCard } from "@/lib/content/schema"
 import { HOME } from "@/content/pages/home"
 
+import { expect, test, type Page } from "./fixtures"
 import { gotoReady, HEADLINE_TOGGLE } from "./helpers"
 
 /**
