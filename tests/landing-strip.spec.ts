@@ -559,6 +559,11 @@ test.describe("status pills on the strip", () => {
     const shown = await page
       .locator("[data-strip] span.lc-pill")
       .allTextContents()
-    expect(shown.map((t) => t.trim())).toEqual(["2021 TO 2023"])
+    // From content: since the Shop Minis card left the strip (owner,
+    // 29 Nov 2026), no card keeps a pill.
+    const kept = cards.flatMap((c) =>
+      c.kind === "work" && c.pill ? [c.pill] : []
+    )
+    expect(shown.map((t) => t.trim())).toEqual(kept)
   })
 })

@@ -81,7 +81,10 @@ async function audit(
   label: string,
   { exclude = [] as string[] } = {}
 ) {
-  let builder = new AxeBuilder({ page }).withTags(TAGS)
+  // A live nauvid design (`embed`, /work/nauvid) is nauvid.com's own page
+  // in a frame: its contents are that site's to audit, not this one's
+  // (the frame's title is checked in tests/story-embed.spec.ts).
+  let builder = new AxeBuilder({ page }).withTags(TAGS).exclude(".cs-embed")
   for (const sel of exclude) builder = builder.exclude(sel)
   const results = await builder.analyze()
   for (const v of results.violations) {

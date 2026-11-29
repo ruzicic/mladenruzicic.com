@@ -4,7 +4,7 @@ import { gotoReady, STORY_SLUGS, storyColumn } from "./helpers"
 
 /**
  * The case-study layout (CaseStudy.dc.html, CaseStudy-Mobile.dc.html), on
- * all nine stories:
+ * all ten stories:
  *
  * - At 1440: under the cover, two columns, the panel on the left and the
  *   squares on the right (the first square coming up over the cover's
@@ -30,7 +30,10 @@ async function boxes(page: Page) {
       column: r(document.querySelector(".cs-column")),
       squares: [...document.querySelectorAll(".cs-sq-frame")].map((f) => {
         const b = f.getBoundingClientRect()
-        return { w: b.width, h: b.height }
+        // A live nauvid design (`embed`) is the square plus nauvid's 36px
+        // bar, inside its frame.
+        const bar = f.getAttribute("data-shape") === "embed" ? 36 : 0
+        return { w: b.width, h: b.height - bar }
       }),
     }
   })

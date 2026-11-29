@@ -11,9 +11,10 @@ import { gotoReady, STRIP_REGION } from "./helpers"
  *
  * - The last card is one link to `/work`, named by the plain sentence
  *   "That's not all, folks!" (the drawn line with its caret is hidden).
- * - The number in its body is counted from content: the `/work` entries
- *   with no card in the strip. Counted here on its own, not through the
- *   loader the card uses.
+ * - Its line has no count (owner, 29 Nov 2026); its tiles are every `/work`
+ *   entry with no card in the strip, in `/work` order, all shown, whole
+ *   inside the card. Worked out here on its own, not through the loader the
+ *   card uses.
  * - No card says "Footage to come" any more, to anyone.
  * - The grain and veil layers are never what the pointer hits; a click on
  *   an action pill reaches its link.
@@ -33,7 +34,8 @@ const covered = new Set(
 )
 const rest = HOME.list.groups
   .flatMap((g) => g.rows)
-  .filter((r) => !covered.has(r.ref)).length
+  .filter((r) => !covered.has(r.ref))
+  .map((r) => r.ref)
 
 test("the end card is one link to /work, named by the plain sentence", async ({
   page,
@@ -58,14 +60,41 @@ test("the end card is one link to /work, named by the plain sentence", async ({
   )
 })
 
-test("the end card's number is the count from content", async ({ page }) => {
-  expect(rest).toBeGreaterThan(0)
-  await gotoReady(page, "/")
-  const body = page.locator("[data-strip] > .lc-end .lc-end-body")
-  await expect(body).toHaveText(end.body.replace("{n}", String(rest)))
-  const n = Number((await body.innerText()).match(/^\d+/)?.[0])
-  expect(n).toBe(rest)
-})
+// The owner, 29 Nov 2026: no count in the line, and every left-out entry's
+// tile, none hidden behind a "+n", whole inside the card at both sizes.
+for (const [label, viewport] of [
+  ["desktop", { width: 1440, height: 900 }],
+  ["phone", { width: 390, height: 844 }],
+] as const) {
+  test(`the end card shows its line and every left-out tile (${label})`, async ({
+    page,
+  }) => {
+    expect(rest.length).toBeGreaterThan(0)
+    await page.setViewportSize(viewport)
+    await gotoReady(page, "/")
+    const card = page.locator("[data-strip] > .lc-end")
+    await expect(card.locator(".lc-end-body")).toHaveText(end.body)
+    expect(end.body).not.toMatch(/\d+ more/)
+    const tiles = card.locator(".lc-end-credits > [data-tile]")
+    expect(
+      await tiles.evaluateAll((els) =>
+        els.map((e) => e.getAttribute("data-tile"))
+      )
+    ).toEqual(rest)
+    await card.scrollIntoViewIfNeeded()
+    const box = (await card.boundingBox())!
+    for (const tile of await tiles.all()) {
+      await expect(tile).toBeVisible()
+      const t = (await tile.boundingBox())!
+      expect(t.x).toBeGreaterThanOrEqual(box.x)
+      expect(t.x + t.width).toBeLessThanOrEqual(box.x + box.width)
+      expect(t.y).toBeGreaterThanOrEqual(box.y)
+      expect(t.y + t.height).toBeLessThanOrEqual(box.y + box.height)
+    }
+    // Tiles are credits, not links: the card's one link stays.
+    await expect(card.locator(".lc-end-credits a")).toHaveCount(0)
+  })
+}
 
 test("no card says it has no footage", async ({ page }) => {
   await gotoReady(page, "/")

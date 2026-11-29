@@ -321,6 +321,30 @@ export const MEDIA: Record<
     blurDataURL:
       "data:image/webp;base64,UklGRs4AAABXRUJQVlA4IMIAAADQBACdASoQACwAPs1QokunpKMhtVgIAPAZiWwAvdBFVVFmoxhHIziClD8PhQRUoAD++ZYWMG0b6WNf7psT1/VIY678eq6rWJrf6zyL1eXfqKuNqw0EpFHJ4M7qOzrT8mBuF7kt9du70WRsmlv5PGZtnv935DcF721s8tbMckJeUzmjBgd1HEDmXmqiSMVnAOY5Au6rnqUM+McT7KrUAlgCnXTd2Lsc6Tfvf0Nn4o/UIb29zprZ373OvCuMpFHYnAAAAA==",
   },
+  "/static/work/nauvid/card-site-poster.webp": {
+    width: 1360,
+    height: 840,
+    blurDataURL:
+      "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoQAAoAAsBMJZwAAugjv9VqmCYA/vgZ5NjXeZd0rX++EE4XMZ5XX9bgsmPiLcVCS+Y/AAAA",
+  },
+  "/static/work/nauvid/card-site-square-poster.webp": {
+    width: 1080,
+    height: 1080,
+    blurDataURL:
+      "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQABAAAsBMJZwAAucf9B0h/HgA/vgZ6R/zmLUuGzP6z7o7ZSNyTfKfA+12uoP56g3IFMDPDrEed2AV3j8AAA==",
+  },
+  "/static/work/nauvid/favicon-nauvid.png": {
+    width: 32,
+    height: 32,
+    blurDataURL:
+      "data:image/webp;base64,UklGRsIAAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSEYAAAABT6CgbRumJV6KA/QPiYhI9JuLYBPbVpyW9kCWmsFBNg+UaEABDhCB6xiI6H/OD3qoGeI6d2ijAJffC3CdO7RRM8Q1P+gBVlA4IFYAAADwAQCdASoQABAAAsBMJaQAAujcot8mUAAA/vkalq1xSyA/xh7vax55+iQOTj5/TggFP8zq8xIuLfyvi9TVwA4mfH8s7dzbWGubt03I0J5MCUvF54AAAA==",
+  },
+  "/static/work/nauvid/scroll.webp": {
+    width: 720,
+    height: 4182,
+    blurDataURL:
+      "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAACwBQCdASoQAF0APtFWpEwoJKOiKrgN+QAaCWkA0nAKJVAyT6XOYsHKo0z8fj6rZdEu/q2YNgAA/vI0V/L1tRn4L5vrrBESA9Q8Ikwo/HARv+YBuaW+HcGWlciTyGENNjN7DfVX7eExU493vB0t9KpG7ijYH8DK3ri/cfrn1KmRcZluGDFZJ67fegN5ptsZ3fUYYKHPb99d4qF9XXq5uxG/uECD13GwjsViF+OtHozdFBjeWbGnwzNN83SGejuAAAA=",
+  },
   "/static/work/nunium/1440x1000.webp": {
     width: 2880,
     height: 2000,
@@ -430,12 +454,6 @@ export const MEDIA: Record<
       "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQABAAA4BaJZwAAxe2xrP4QwAA/vgHyljYGDRzGCI51u5ybfhgzdX+sPxxVXNe9IOKPYxi8dLboatF7pDtlBeygiSVDOABcAA=",
   },
 
-  "/static/work/shop-minis/entry-points-2023-phone.webp": {
-    width: 844,
-    height: 1125,
-    blurDataURL:
-      "data:image/webp;base64,UklGRv4AAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSEwAAAABYFBbe5J/eABIAAE4RFgTLAQpnEzuBNqGW4CImAC41V52/aOI7Ob/gI1zOiYtOoMKQsZzzU+Fe9mRGexaRwCCpgoAZw7vmRTppNISVlA4IIwAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JZQC7AdwLgnYmXS4tT1a2Le5AAPcq3K6r233x3FJaeKk+f9xdF7+JOhvlp9s/tZRtx7QImFI3ZIZx6zz9lB9z3u7h5MH5Hepu6dcnmroU05ta7f+DMSG53CwEZpeac4+4AcbV3xnx98I9qe7oL4Am5gAAAA==",
-  },
   "/static/work/shop-minis/favicon-shop.png": {
     width: 32,
     height: 32,
@@ -447,12 +465,6 @@ export const MEDIA: Record<
     height: 1828,
     blurDataURL:
       "data:image/webp;base64,UklGRvAAAABXRUJQVlA4WAoAAAAQAAAADwAACQAAQUxQSGcAAAABcFpt27I8v7t7dAMGoJJoLELWRCeSGYXMBjQ2oP0DuKwQEQKSJKExGMh+TwSzSUGEIYFH0zshb75Qm8YWR52FVZ9c1+r8Ru7/3hHZNILkSZJA8H5hYrcFYD9v034fLDjsF6I0lRwFAFZQOCBiAAAAUAIAnQEqEAAKAAOAWiWgABD7vFbDpEyN/54oAP68mEz+gHYrcu/PfrSL+1VsytJqQxl7t753zbs/3W8uRdhSTDmcv19xmXSF6Mc7AQ/8J0XP5nkl48GlA1tP8HytDXIIAAA=",
-  },
-  "/static/work/shop-minis/social-2023-card.webp": {
-    width: 1814,
-    height: 1260,
-    blurDataURL:
-      "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAQCdASoQAAsAA4BaJZwAAv2I7RjaX0AA/uKDjZErO8ytmpxjkIR968IELfMstsl78b+1fHgk/uwNNL6ly0MZCHTdli43ppR1a4iMp/keSfDTxEpyJxiSrzgOB4N+96AAAA==",
   },
   "/static/work/shop-minis/sq-entry-points-2023.webp": {
     width: 1125,

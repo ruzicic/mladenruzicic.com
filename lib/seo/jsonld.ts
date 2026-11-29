@@ -13,6 +13,7 @@ import {
 } from "@/lib/content"
 import {
   columnStills,
+  nauvidPageUrl,
   type Product,
   type WorkEntry,
 } from "@/lib/content/schema"
@@ -129,6 +130,7 @@ const EMPLOYER_PRODUCTS: Record<string, string> = {
  */
 const PRODUCT_TYPES: Record<string, { type: string; category?: string }> = {
   tenderlift: { type: "WebApplication", category: "BusinessApplication" },
+  nauvid: { type: "WebApplication", category: "DesignApplication" },
   zarez: { type: "WebApplication", category: "UtilitiesApplication" },
   fontalternatives: { type: "WebSite" },
   "studenti-rs": { type: "WebSite" },
@@ -167,7 +169,17 @@ function storyStub(slug: string): Node | undefined {
 /** Where content says what it runs on. Everything else is left unsaid. */
 const OPERATING_SYSTEM: Record<string, string> = {
   tenderlift: "Web",
+  nauvid: "Web",
   zarez: "Web",
+}
+
+/**
+ * The product's own node on its own site, where that site describes it with
+ * structured data that names him as its author (nauvid.com's `#app`, 29 Nov
+ * 2026): both sites then describe one thing.
+ */
+const SAME_AS: Record<string, string[]> = {
+  nauvid: ["https://nauvid.com/#app"],
 }
 
 function productNode(p: Product): Node {
@@ -193,6 +205,7 @@ function productNode(p: Product): Node {
 
   if (typing?.category && !retired) node.applicationCategory = typing.category
   if (OPERATING_SYSTEM[p.slug]) node.operatingSystem = OPERATING_SYSTEM[p.slug]
+  if (SAME_AS[p.slug]) node.sameAs = SAME_AS[p.slug]
   // "Day job" describes his role, not the product's state.
   if (p.status && !employer) node.creativeWorkStatus = p.status
   const created = dateCreated(p)
@@ -554,6 +567,19 @@ export function storyJsonLd(slug: string) {
   const path = `/work/${entry.slug}`
   const url = canonical(path)
   const image = columnStills(entry.column)[0]?.src
+  // A live nauvid design in the column: named by its public page.
+  const embeds = entry.column.flatMap((item) =>
+    item.kind === "embed"
+      ? [
+          {
+            "@type": "CreativeWork",
+            name: item.short ?? item.alt,
+            description: item.alt,
+            url: nauvidPageUrl(item),
+          },
+        ]
+      : []
+  )
   const workPage = getWorkPage()
   return graph([
     webPageNode(
@@ -583,6 +609,7 @@ export function storyJsonLd(slug: string) {
       inLanguage: "en",
       image: image ? `${ORIGIN}${image}` : `${url}/opengraph-image`,
       ...(entry.tech.length ? { keywords: entry.tech.join(", ") } : null),
+      ...(embeds.length ? { hasPart: embeds } : null),
     },
     breadcrumbNode(path, [
       HOME_CRUMB,

@@ -18,6 +18,14 @@ export interface ProductTileProps {
    */
   size?: "text" | "headline"
   className?: string
+  /**
+   * Draw the tile in motion when the product has one (`motion`, from
+   * `motionTile` in content) and motion is allowed: an animated WebP over
+   * the still artwork, in the same box, radius and edge. Under reduced
+   * motion the `<picture>` picks the still tile file instead. Off by
+   * default: only a story's cover asks for it.
+   */
+  animate?: boolean
 }
 
 /**
@@ -45,6 +53,7 @@ export function ProductTile({
   mark,
   size = "text",
   className,
+  animate = false,
 }: ProductTileProps) {
   const { mark: m } = mark
   // A bare mark (studenti.rs) has no ground, no clip and no edge.
@@ -95,6 +104,29 @@ export function ProductTile({
               // only, no scripts, styles or external references.
               dangerouslySetInnerHTML={{ __html: art }}
             />
+            {animate && mark.motion && m.kind === "art" ? (
+              // A plain <picture>, not next/image: the choice between the
+              // loop and the still is a media query (reduced motion), and an
+              // animated WebP is served as it is. The inline artwork stays
+              // underneath while it loads.
+              <picture
+                data-tile-motion=""
+                className="absolute inset-0 block size-full"
+              >
+                <source
+                  media="(prefers-reduced-motion: reduce)"
+                  srcSet={m.src}
+                />
+                <img
+                  src={mark.motion}
+                  alt=""
+                  width={64}
+                  height={64}
+                  decoding="async"
+                  className="block size-full"
+                />
+              </picture>
+            ) : null}
             {/* The face's hairline is painted under its children; on art
                 it has to sit on top. A light ground (white, cream) gets a
                 firmer 1px edge so it still reads as a tile on the paper. */}

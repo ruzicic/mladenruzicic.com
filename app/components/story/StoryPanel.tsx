@@ -11,6 +11,7 @@ import "../../styles/brand-link.css"
 import { STORY_LABELS } from "./labels"
 import { StoryProgress } from "./StoryProgress"
 import { StoryRoles } from "./StoryRoles"
+import { StoryTerm } from "./StoryTerm"
 
 function initials(name: string) {
   return name
@@ -45,9 +46,20 @@ export function StoryPanel({ story }: { story: Story }) {
         />
       ) : (
         <div className="cs-paras">
-          {(panel.paragraphs ?? []).map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+          {(panel.paragraphs ?? []).map((p) => {
+            if (typeof p === "string") return <p key={p}>{p}</p>
+            const [before, after] = p.text.split(p.term.word)
+            return (
+              <p key={p.text}>
+                {before}
+                <StoryTerm word={p.term.word} note={p.term.note} />
+                {p.term.emoji ? (
+                  <span aria-hidden="true"> {p.term.emoji}</span>
+                ) : null}
+                {after}
+              </p>
+            )
+          })}
         </div>
       )}
 

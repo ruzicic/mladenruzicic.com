@@ -13,6 +13,7 @@ import { hex, href, publicPath } from "./schema-base"
 export const PRODUCT_SLUGS = [
   // Own products, businesses and experiments
   "tenderlift",
+  "nauvid",
   "zarez",
   "fontalternatives",
   "studenti-rs",
@@ -43,12 +44,13 @@ export type ProductSlug = (typeof PRODUCT_SLUGS)[number]
 export const productSlugSchema = z.enum(PRODUCT_SLUGS)
 
 /**
- * The nine `/work/<slug>` stories, in the order the site presents them (his
- * own products first, then the jobs). Every other work slug 308-redirects to
- * `/work#<slug>`.
+ * The ten `/work/<slug>` stories, in the order the site presents them (his
+ * own products first, then the jobs; nauvid second since 29 Nov 2026).
+ * Every other work slug 308-redirects to `/work#<slug>`.
  */
 export const STORY_SLUGS = [
   "tenderlift",
+  "nauvid",
   "studenti-rs",
   "fontalternatives",
   "zarez",
@@ -120,6 +122,12 @@ export type ProductMark = {
     | { kind: "svg"; src: string; accent?: MarkAccent }
     | { kind: "letters"; text: string }
     | { kind: "glyph"; text: string }
+  /**
+   * The tile in motion (`motionTile` on the product): drawn only where a
+   * caller asks for it (`ProductTile animate`, the story's cover), and only
+   * when motion is allowed.
+   */
+  motion?: string
 }
 
 /**
@@ -209,6 +217,19 @@ export const productSchema = z.object({
    */
   brand: hex.optional(),
   mark: productMarkKindSchema,
+  /**
+   * The whole tile in motion, a looping animated WebP of the `art` tile at
+   * 2x (`/static/logos/tiles/<slug>-motion.webp`; nauvid's 3D mark, 29 Nov
+   * 2026). Only the story's cover draws it, and only without reduced
+   * motion; every other tile stays the still artwork.
+   */
+  motionTile: z
+    .string()
+    .regex(
+      /^\/static\/logos\/tiles\/[a-z0-9-]+-motion\.webp$/,
+      "expected /static/logos/tiles/<slug>-motion.webp"
+    )
+    .optional(),
   /**
    * Not shown yet. A hidden product is left out of every reader: its strip
    * card and list rows (`content/pages/home.ts`), the product list, the

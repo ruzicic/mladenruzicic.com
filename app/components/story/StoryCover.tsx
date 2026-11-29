@@ -46,13 +46,21 @@ export function StoryCover({ story }: { story: Story }) {
         style={
           {
             "--cs-name-em": serifEm(story.title, NAME_TRACKING),
+            // A number label of three lines (nauvid's "comments / stay on
+            // / target") takes one more line at the foot: the name gives
+            // it back (`.cs-name`), so the numbers stay on the first screen.
+            "--cs-label-extra": Math.max(
+              0,
+              ...numbers.map((n) => n.lines.length - 2)
+            ),
           } as CSSProperties
         }
       >
         <div className="cs-cover-head">
           {mark ? (
             <span className="cs-cover-tile">
-              <ProductTile mark={mark} className="cs-tile" />
+              {/* In motion where the product has a loop (`motionTile`). */}
+              <ProductTile mark={mark} className="cs-tile" animate />
             </span>
           ) : null}
           {/* Focus lands here from the bar's "back to top" (`StoryBack`). */}

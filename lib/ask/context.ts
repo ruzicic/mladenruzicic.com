@@ -15,7 +15,11 @@ import {
   getWorkPage,
 } from "@/lib/content"
 import { dropPlaceholderSentences, sentences } from "@/lib/content/placeholder"
-import type { RichText, WorkEntry } from "@/lib/content/schema"
+import {
+  nauvidPageUrl,
+  type RichText,
+  type WorkEntry,
+} from "@/lib/content/schema"
 import { identity, isPlaceholder, period } from "@/lib/seo/markdown"
 import { DIAGRAMS } from "@/content/diagrams"
 import { updatedInWords } from "@/content/site"
@@ -224,10 +228,25 @@ function storyBlock(
       )
       .map((l) => `- Link: ${l.label}, ${l.url} (source: ${source})`),
     ...storyEstimates(entry, c, source),
+    ...storyEmbeds(entry, source),
     "",
     ...storyRoles(entry, c),
     ...storyBody(entry, c),
   ].filter((l): l is string => l !== undefined)
+}
+
+/**
+ * A live nauvid design on a story's page (`embed`): the model cannot open
+ * the frame, so it gets the caption and the design's public page.
+ */
+function storyEmbeds(entry: WorkEntry, source: string): string[] {
+  return (entry.column ?? []).flatMap((item) =>
+    item.kind === "embed"
+      ? [
+          `- Live on the page, ${item.short ?? "a nauvid design"}: ${item.caption} Public page: ${nauvidPageUrl(item)} (source: ${source})`,
+        ]
+      : []
+  )
 }
 
 /**

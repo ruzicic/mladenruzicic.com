@@ -179,7 +179,8 @@ test.describe("strip cards", () => {
   }) => {
     await gotoReady(page, "/")
     const tl = projectLinks("tenderlift", "TenderLift")
-    const zf = projectLinks("evo-touch", "ZF")
+    // The second card: nauvid since 29 Nov 2026.
+    const second = projectLinks("nauvid", "nauvid")
     const strip = page.getByRole("region", { name: STRIP_REGION })
     await page.keyboard.press("Shift")
     await strip.getByRole("link", { name: tl.caseStudy!.name }).focus()
@@ -188,10 +189,10 @@ test.describe("strip cards", () => {
       strip.getByRole("link", { name: tl.website!.name })
     ).toBeFocused()
     await page.keyboard.press("Tab")
-    const next = strip.getByRole("link", { name: zf.caseStudy!.name })
+    const next = strip.getByRole("link", { name: second.caseStudy!.name })
     await expect(next).toBeFocused()
     // Tabbing onto the second card brings it into focus position.
-    await expect(card(page, "ZF")).toHaveAttribute("data-on", "")
+    await expect(card(page, "nauvid")).toHaveAttribute("data-on", "")
     // Arrow keys still step from card to card and take focus along.
     await page.keyboard.press("ArrowLeft")
     await expect(
@@ -203,7 +204,7 @@ test.describe("strip cards", () => {
     await section
       .getByRole("button", { name: HOME.recentWork.nextLabel })
       .click()
-    await expect(card(page, "ZF")).toHaveAttribute("data-on", "")
+    await expect(card(page, "nauvid")).toHaveAttribute("data-on", "")
   })
 
   test("a case study action navigates in the same tab", async ({ page }) => {

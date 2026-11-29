@@ -59,7 +59,8 @@ const TWINNED_PAGES = [
  * Worker's origin joins `connect-src`, and Turnstile's origin joins
  * `script-src` and `frame-src` (developers.cloudflare.com/turnstile/reference/content-security-policy/),
  * as it also does when only the newsletter's check is on (the site key and
- * `TURNSTILE_SECRET_KEY`). Speed Insights is same-origin
+ * `TURNSTILE_SECRET_KEY`). `frame-src` always allows nauvid.com, whose
+ * embed the nauvid case study shows live. Speed Insights is same-origin
  * (`/_vercel/speed-insights/*`). Preview deployments also allow the Vercel
  * toolbar's origins; production does not.
  */
@@ -76,10 +77,16 @@ const ASK = askLiveConfig()
 const ASK_ORIGIN = ASK ? ` ${new URL(ASK.endpoint).origin}` : ""
 const CHALLENGE = Boolean(ASK || newsletterTurnstile())
 const TURNSTILE = CHALLENGE ? ` ${TURNSTILE_ORIGIN}` : ""
-const FRAMES =
-  [PREVIEW ? "https://vercel.live" : "", CHALLENGE ? TURNSTILE_ORIGIN : ""]
-    .filter(Boolean)
-    .join(" ") || "'none'"
+// The nauvid case study's live squares (`embed` in a story's column,
+// app/components/story/StoryColumn.tsx) frame nauvid's own embed pages.
+const NAUVID = "https://nauvid.com"
+const FRAMES = [
+  NAUVID,
+  PREVIEW ? "https://vercel.live" : "",
+  CHALLENGE ? TURNSTILE_ORIGIN : "",
+]
+  .filter(Boolean)
+  .join(" ")
 const CSP = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${DEV_EVAL} ${FATHOM}${TURNSTILE}${TOOLBAR}`,

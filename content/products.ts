@@ -49,6 +49,30 @@ export const PRODUCTS: Product[] = parseOrThrow(
       },
     },
     {
+      slug: "nauvid",
+      name: "nauvid",
+      url: "https://nauvid.com",
+      status: "Live",
+      year: "2026",
+      kind: "product",
+      description: "A design canvas for AI agents, reviewed by people",
+      story: "nauvid",
+      // The ink mark on white, as nauvid's own favicon and brand page draw
+      // it (owner's case-study copy, 29 Nov 2026). `bg` is light, so the
+      // tile gets the firm 1px edge.
+      bg: "#FFFFFF",
+      fg: "#141413",
+      brand: "#141413",
+      mark: {
+        kind: "art",
+        src: "/static/logos/tiles/nauvid.svg",
+        mono: "/static/logos/work/nauvid.svg",
+      },
+      // nauvid's own 3D mark at idle, rendered from its nv3d.js and looped
+      // (owner, 29 Nov 2026); on the case study's cover only.
+      motionTile: "/static/logos/tiles/nauvid-motion.webp",
+    },
+    {
       slug: "zarez",
       name: "Zarez",
       url: "https://zarez.rs",

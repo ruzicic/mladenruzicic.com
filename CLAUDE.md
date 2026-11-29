@@ -56,8 +56,8 @@ Playwright suite against `pnpm start -p 3104`.
 
 ## Routes
 
-`/`, `/work` (every product and job in one list), `/work/<slug>` for nine case
-studies (`tenderlift`, `studenti-rs`, `fontalternatives`, `zarez`,
+`/`, `/work` (every product and job in one list), `/work/<slug>` for ten case
+studies (`tenderlift`, `nauvid`, `studenti-rs`, `fontalternatives`, `zarez`,
 `panciona`, `zf-scalar`, `shopify`, `hegias`, `wolkabout`; other old slugs
 redirect, see `next.config.ts`), `/mentoring` (`/mentorship` redirects),
 `/about` with the CV rows (`/uses` redirects), `/cv` (the CV page) and
@@ -204,6 +204,27 @@ describe `/mcp` from `lib/mcp/info.ts` (its `serverInfo` and tool names), and
   column's edge (2026-11-16); wider than 1100px the bar keeps that height
   and top but its ends sit on the story's wide frame (the cover's edges). Story clips load and play only once half in
   view (`IN_VIEW` in `use-lazy-clip.ts`).
+  A fourth square kind, `embed` (nauvid, 2026-11-29), is a published
+  nauvid design live in the column: content gives `design` (its public
+  slug; the panel's Presentation link must name the same design, the
+  build checks it), caption and alt; `nauvidEmbedUrl`
+  (`lib/content/schema.ts`) builds `nauvid.com/embed/<slug>?…&load=click&theme=light`,
+  and the frame (lazy, titled by the alt, `sandbox` with scripts, same
+  origin and popups) is the square plus nauvid's 36px bar. Nothing loads
+  until the visitor presses Load canvas. `https://nauvid.com` is in the
+  CSP's `frame-src` (`next.config.ts`). The mirrors, `llms-full.txt`,
+  `/mcp`, JSON-LD and Ask name the design's public page
+  (`nauvidPageUrl`) instead of framing it. A diagram with `accent: true`
+  draws its accent in the story's colour (nauvid's pin and "Live"); the
+  others stay ink. A panel paragraph may carry one annotated word
+  (`{ text, term: { word, note, emoji? }, plain }`, nauvid's "dogfooding",
+  2026-11-29): a dotted underline and a note on hover, focus or tap
+  (`StoryTerm` on the `Popover` primitive); every machine reader takes
+  `plain` (`paragraphText`). A product's `motionTile` (an animated WebP of
+  its tile) is drawn only on its story's cover (`ProductTile animate`), the
+  still tile under reduced motion. A story's tab icon is its product's tile
+  (`app/work/[slug]/tab-icon.svg/route.ts`, linked from the page's
+  `icons` metadata with `sizes="any"`); every other page keeps the site's.
 - **Diagrams** are live markup, never images: `app/components/diagram/`,
   styles in `app/styles/diagram.css`, words in `content/diagrams/*.ts`. A
   flow is a swimlane flowchart, never a list of rows

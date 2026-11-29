@@ -234,6 +234,35 @@ const PARSED_HOME: Home = parseOrThrow(
         },
         {
           kind: "work",
+          ref: "nauvid",
+          title: "nauvid",
+          caption: "A design canvas for AI agents, reviewed by people",
+          bg: "#F7F4EE",
+          fg: "#FFFFFF",
+          media: {
+            // nauvid.com from the top, scrolled at a steady pace (owner,
+            // 29 Nov 2026: "scrollable video sajta je ok"), recorded
+            // 29 Nov 2026 (docs/v4-build/sources/static/work/nauvid/SOURCES.md).
+            clip: {
+              mp4: "/static/work/nauvid/card-site.mp4",
+              webm: "/static/work/nauvid/card-site.webm",
+              poster: "/static/work/nauvid/card-site-poster.webp",
+              width: 1360,
+              height: 840,
+              fit: "bleed",
+              alt: "The nauvid website scrolling from the top: the headline, “You point and comment. Your agent makes the change.”, the canvas with a live design and a comment thread, then Point, Say it and Compare.",
+              narrow: {
+                mp4: "/static/work/nauvid/card-site-square.mp4",
+                webm: "/static/work/nauvid/card-site-square.webm",
+                poster: "/static/work/nauvid/card-site-square-poster.webp",
+                width: 1080,
+                height: 1080,
+              },
+            },
+          },
+        },
+        {
+          kind: "work",
           ref: "evo-touch",
           title: "ZF",
           caption:
@@ -413,46 +442,11 @@ const PARSED_HOME: Home = parseOrThrow(
           },
         },
         {
-          kind: "work",
-          ref: "shop-minis",
-          title: "Shop Minis",
-          caption:
-            "Small apps inside Shopify's Shop app, built from zero with ten partners",
-          pill: "2021 TO 2023",
-          bg: "#95BF47",
-          fg: "#FFFFFF",
-          // Shopify's images from its 2023 Shop Minis page (Web Archive), shown
-          // to name the product; provenance in
-          // docs/v4-build/sources/work/shop-minis/SOURCES.md.
-          // Desktop: the 2023 social card. Phones: the "Content Card" phone of
-          // the 2023 entry-points artwork (the card's portrait frame cannot hold
-          // the wordmark). One alt, true of both, because the picture's alt is
-          // the desktop image's. The credit line follows it.
-          media: {
-            desktop: {
-              src: "/static/work/shop-minis/social-2023-card.webp",
-              alt: "Minis running inside the Shop app",
-            },
-            tablet: {
-              src: "/static/work/shop-minis/entry-points-2023-phone.webp",
-              alt: "Minis running inside the Shop app",
-            },
-            credit: "Shopify's own artwork for Shop Minis, 2023",
-          },
-          // Not rendered (see EVO Touch); read by `lib/ask/context.ts`.
-          sheet: {
-            path: "/work/shopify",
-            title: "Shop Minis",
-            body: "Two years on Shopify's Shop app. I helped build Shop Minis from zero, with the first ten partners, alongside the best product people I ever worked with.",
-            facts: ["2021 to 2023", "Shop app · 30M+ monthly users"],
-            links: [{ label: "Read the case study", href: "/work/shopify" }],
-          },
-        },
-        {
           kind: "more",
           title: "That's not all, folks!",
-          // `{n}` is counted from content: the /work entries with no card here.
-          body: "{n} more products and jobs since 2008, with what happened to each.",
+          // No count since 29 Nov 2026 (owner: "10 more" sounds like little).
+          // The tiles under it are the /work entries with no card here.
+          body: "More products and jobs since 2008, and what happened or is happening with each.",
           link: { label: "See all work", href: "/work" },
         },
       ],
@@ -461,7 +455,7 @@ const PARSED_HOME: Home = parseOrThrow(
     list: {
       id: "everything",
       title: "Stuff I've put real time into",
-      showAllLabel: "Show all 17",
+      showAllLabel: "Show all 18",
       showFewerLabel: "Show fewer",
       scrollingTag: "SCROLLING",
       groups: [
@@ -477,6 +471,19 @@ const PARSED_HOME: Home = parseOrThrow(
               preview: {
                 caption: "TENDERLIFT · SWISS PUBLIC TENDERS",
                 image: "/static/work/tenderlift/scroll.webp",
+                scroll: true,
+              },
+            },
+            {
+              ref: "nauvid",
+              name: "nauvid",
+              year: "2026",
+              // The registry's line (owner's copy, 29 Nov 2026).
+              what: "A design canvas for AI agents, reviewed by people.",
+              preview: {
+                caption: "NAUVID · A DESIGN CANVAS FOR AI AGENTS",
+                // nauvid.com, captured 29 Nov 2026.
+                image: "/static/work/nauvid/scroll.webp",
                 scroll: true,
               },
             },

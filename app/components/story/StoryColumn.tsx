@@ -2,8 +2,17 @@ import type { CSSProperties } from "react"
 import Image from "next/image"
 
 import { getMedia, getVideoSources } from "@/lib/content"
-import type { Story, StoryItem } from "@/lib/content/schema"
-import { Diagram, DIAGRAM_IDS, diagramText } from "@/app/components/diagram"
+import {
+  nauvidEmbedUrl,
+  type Story,
+  type StoryItem,
+} from "@/lib/content/schema"
+import {
+  Diagram,
+  DIAGRAM_IDS,
+  diagramText,
+  diagramUsesAccent,
+} from "@/app/components/diagram"
 
 import { STORY_LABELS } from "./labels"
 import { StoryVideoLoader as StoryVideo } from "./StoryVideoLoader"
@@ -98,10 +107,12 @@ function Square({
   item,
   index,
   slug,
+  accent,
 }: {
   item: StoryItem
   index: number
   slug: string
+  accent: string
 }) {
   const common = {
     "data-square": "",
@@ -118,9 +129,35 @@ function Square({
     return (
       <figure className="cs-sq" {...common}>
         <div className="cs-sq-frame" data-shape="diagram">
-          <Diagram id={item.id} />
+          <Diagram
+            id={item.id}
+            accent={diagramUsesAccent(item.id) ? accent : undefined}
+          />
         </div>
         {caption ? <figcaption className="cs-cap">{caption}</figcaption> : null}
+      </figure>
+    )
+  }
+
+  if (item.kind === "embed") {
+    return (
+      <figure className="cs-sq" {...common}>
+        <div className="cs-sq-frame" data-shape="embed">
+          {/* nauvid's own embed: a still and "Load canvas" until the
+              visitor presses it, then the canvas, with nauvid's bar at the
+              foot (its Open and Remix open a new tab). Lazy, so nothing is
+              fetched until the square comes near. */}
+          <iframe
+            className="cs-embed"
+            src={nauvidEmbedUrl(item)}
+            title={item.alt}
+            loading="lazy"
+            allow="fullscreen"
+            sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+        <figcaption className="cs-cap">{item.caption}</figcaption>
       </figure>
     )
   }
@@ -165,7 +202,13 @@ export function StoryColumn({
   return (
     <div className={part === "lead" ? "cs-lead" : "cs-column"}>
       {items.map(({ item, i }) => (
-        <Square key={i} item={item} index={i} slug={story.slug} />
+        <Square
+          key={i}
+          item={item}
+          index={i}
+          slug={story.slug}
+          accent={story.accent}
+        />
       ))}
     </div>
   )
