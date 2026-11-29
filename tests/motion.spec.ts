@@ -1,8 +1,7 @@
-import { expect, test, type Page } from "@playwright/test"
-
 import { HOME } from "@/content/pages/home"
 import { MENTORING } from "@/content/pages/mentoring"
 
+import { expect, test, type Page } from "./fixtures"
 import {
   finishAnimations,
   FIXED_TIME,

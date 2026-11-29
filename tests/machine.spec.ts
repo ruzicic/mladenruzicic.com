@@ -1,7 +1,6 @@
-import { expect, test } from "@playwright/test"
-
 import { CONTENT_SIGNAL } from "../lib/seo/robots"
 import nextConfig from "../next.config"
+import { expect, test } from "./fixtures"
 import {
   hasType,
   jsonLdNodes,

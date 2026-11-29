@@ -1,10 +1,9 @@
-import { expect, test } from "@playwright/test"
-
 import { cvFingerprint, pdfFingerprint } from "@/lib/cv/fingerprint"
 import { cvBulletGaps, cvRenderedLines } from "@/lib/cv/lines"
 import { CV } from "@/content/pages/cv"
 import { SITE } from "@/content/site"
 
+import { expect, test } from "./fixtures"
 import { launchFullChromium } from "./full-chromium"
 import { gotoReady } from "./helpers"
 

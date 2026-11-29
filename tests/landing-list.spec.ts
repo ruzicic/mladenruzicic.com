@@ -1,8 +1,7 @@
-import { expect, test, type Locator, type Page } from "@playwright/test"
-
 import { HOME } from "@/content/pages/home"
 import { PRODUCTS } from "@/content/products"
 
+import { expect, test, type Locator, type Page } from "./fixtures"
 import {
   escapeRe,
   gotoReady,

@@ -1,9 +1,8 @@
-import { expect, test } from "@playwright/test"
-
 import { ASK } from "@/content/ask"
 import { HOME } from "@/content/pages/home"
 import { TESTIMONIALS } from "@/content/testimonials"
 
+import { expect, test } from "./fixtures"
 import {
   BARE_PAGES,
   LIST,

@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright"
-import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { ASK } from "@/content/ask"
 
+import { expect, test, type Locator, type Page } from "./fixtures"
 import { gotoReady, LIST, LIST_ROWS, LIST_TOGGLE, PAGES } from "./helpers"
 
 /**

@@ -1,11 +1,10 @@
-import { expect, test } from "@playwright/test"
-
 import {
   nauvidEmbedUrl,
   nauvidPageUrl,
   type StoryEmbed,
 } from "@/lib/content/schema"
 
+import { expect, test } from "./fixtures"
 import { gotoReady, STORY_SLUGS, storyColumn } from "./helpers"
 
 /**
@@ -15,8 +14,9 @@ import { gotoReady, STORY_SLUGS, storyColumn } from "./helpers"
  * allowed by the CSP; the readers that cannot frame it (the markdown
  * mirror, `llms-full.txt`) get the design's public page instead.
  *
- * The tests never load nauvid.com: its requests are answered empty here,
- * so a run does not depend on another site.
+ * The tests never load nauvid.com: `tests/fixtures.ts` answers its requests
+ * with a stub, so a run does not depend on another site. The real embed is
+ * checked by `tests/embed-live.spec.ts` (`NAUVID_LIVE=1`).
  */
 
 const WITH_EMBEDS = STORY_SLUGS.filter((slug) =>
@@ -27,10 +27,15 @@ const embedsOf = (slug: string) =>
     (item) => item.kind === "embed"
   ) as unknown as StoryEmbed[]
 
-test.beforeEach(async ({ page }) => {
-  await page.route("https://nauvid.com/**", (route) =>
-    route.fulfill({ status: 200, contentType: "text/html", body: "" })
-  )
+test("the suite never reaches nauvid.com: its embed is a local stub", async ({
+  page,
+}) => {
+  await gotoReady(page, "/work/nauvid")
+  const frame = page.frameLocator('[data-kind="embed"] iframe')
+  await page.locator('[data-kind="embed"]').scrollIntoViewIfNeeded()
+  await expect
+    .poll(() => frame.locator("title").textContent())
+    .toBe("nauvid embed (test stub)")
 })
 
 test("nauvid's story has one live square, the presentation, fourth of eight", () => {

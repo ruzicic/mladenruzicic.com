@@ -1,7 +1,6 @@
-import { expect, test } from "@playwright/test"
-
 import { HOME } from "@/content/pages/home"
 
+import { expect, test } from "./fixtures"
 import { launchFullChromium } from "./full-chromium"
 import {
   getCls,

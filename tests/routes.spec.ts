@@ -1,6 +1,5 @@
-import { expect, test } from "@playwright/test"
-
 import nextConfig from "../next.config"
+import { expect, test } from "./fixtures"
 import { BARE_PAGES, collectConsoleErrors, PAGES, STORY_SLUGS } from "./helpers"
 
 /**

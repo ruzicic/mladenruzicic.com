@@ -36,7 +36,9 @@ async function tabIcon(slug: Promise<string>): Promise<string | null> {
 
 export async function GET(
   _request: Request,
-  { params }: RouteContext<"/work/[slug]/tab-icon.svg">
+  // Typed by hand, not with the generated `RouteContext`, so a clean
+  // checkout typechecks before any build (CI runs `tsc` first).
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   const svg = await tabIcon(params.then((p) => p.slug))
   if (!svg) return new Response("Not found", { status: 404 })

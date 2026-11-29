@@ -1,7 +1,6 @@
-import { expect, test, type Page } from "@playwright/test"
-
 import { ABOUT } from "@/content/pages/about"
 
+import { expect, test, type Page } from "./fixtures"
 import { gotoReady, timedDrag, touchSwipe } from "./helpers"
 
 /**

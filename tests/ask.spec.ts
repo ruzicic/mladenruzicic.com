@@ -1,7 +1,6 @@
-import { expect, test, type Locator, type Page } from "@playwright/test"
-
 import { ASK } from "@/content/ask"
 
+import { expect, test, type Locator, type Page } from "./fixtures"
 import { escapeRe, gotoReady } from "./helpers"
 
 /**

@@ -1,8 +1,7 @@
-import { expect, test } from "@playwright/test"
-
 import { HOME } from "@/content/pages/home"
 import { PRODUCTS } from "@/content/products"
 
+import { expect, test } from "./fixtures"
 import { gotoReady, STRIP_REGION } from "./helpers"
 
 /**

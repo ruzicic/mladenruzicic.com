@@ -161,6 +161,17 @@ browsers, runs `pnpm build` as its own step, then `pnpm test:e2e` with
 `CI=true`, so `webServer` only has to start `pnpm start -p 3104`. The HTML
 report is uploaded when the run fails.
 
+No spec reaches another site. Every spec imports `test` from
+`tests/fixtures.ts`, which answers every request to nauvid.com (the live
+embed on `/work/nauvid`) with a small local document. The real embed (Play,
+Next, Open, Remix) is checked by `tests/embed-live.spec.ts`, skipped unless
+asked for:
+
+```bash
+NAUVID_LIVE=1 PLAYWRIGHT_BASE_URL=http://localhost:3314 \
+  pnpm exec playwright test tests/embed-live.spec.ts --project="Desktop Chrome"
+```
+
 ## Reading a red run
 
 On 2026-11-16 a run against a production build (`PLAYWRIGHT_PROD=1`) had no

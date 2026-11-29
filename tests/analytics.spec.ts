@@ -1,9 +1,8 @@
-import { expect, test, type Locator, type Page } from "@playwright/test"
-
 import { ASK } from "@/content/ask"
 import { HOME } from "@/content/pages/home"
 import { SITE } from "@/content/site"
 
+import { expect, test, type Locator, type Page } from "./fixtures"
 import { gotoReady, projectLinks, timedDrag } from "./helpers"
 
 /**
