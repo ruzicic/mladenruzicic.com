@@ -40,7 +40,7 @@ const linkedin = SITE.links.linkedin
   .replace(/\/$/, "")
 
 const SUMMARY = [
-  "I'm most useful between the people with a problem and the technology that can solve it. Engineer since 2016, engineering manager from 2024, product owner since 2025.",
+  "Developer platforms, design systems and AI products, from first prototype to adoption. Engineer since 2016, engineering manager from 2024, product owner since 2025.",
   "Outside work hours, I build and run my own products. Swiss citizen. Languages: Serbian (native), English (fluent, my working language), Italian (B1).",
 ]
 
@@ -54,11 +54,12 @@ export const CV: Cv = parseOrThrow(
       description: `CV of ${SITE.name}, product owner and founder in Switzerland. ${SUMMARY[0].split(/(?<=\.) /)[1]}`,
     },
     name: SITE.name,
-    // The two lines under the name (owner, 17 Nov 2026), word for word:
-    // his role, then where he lives, no separator. No employer in it;
-    // `checkCv` holds the role to the About CV and the place to the site.
+    // The two lines under the name: his positioning line (owner, 29 Nov
+    // 2026, the same words as his LinkedIn headline; until then his current
+    // role), then where he lives, no separator. No employer in it; `checkCv`
+    // holds the place to the site.
     headline: {
-      role: "Global Product Owner with an engineering background",
+      role: "Product leader who builds",
       location: SITE.location.label,
     },
     headshot: SITE.headshot,
@@ -93,8 +94,8 @@ export const CV: Cv = parseOrThrow(
               title: "Engineering Manager, UI Platform team",
               dates: "Jun 2024 to May 2025",
               bullets: [
-                "Led the team that built Velocity, the company's design system, and stayed about half hands-on.",
-                "At handover in May 2025, 50% of 300 engineers had adopted Velocity.",
+                "Built and led Velocity, the company's design system: wrote about 80% of the first 100,000 lines myself, then led the team that made it the standard for all new interfaces.",
+                "11 teams migrated within six months. At handover in May 2025, 50% of 300 engineers had adopted Velocity.",
               ],
             },
             {
@@ -113,7 +114,7 @@ export const CV: Cv = parseOrThrow(
           role: "Senior Software Engineer",
           dates: "Apr 2021 to May 2023",
           bullets: [
-            "Helped build Shop Minis from zero: small apps that other companies run inside the Shop app, with the SDK and CLI their developers use.",
+            "Helped build Shop Minis from zero: Shopify's third-party developer platform inside the Shop app, with the SDK, CLI and review pipeline partner developers ship through.",
             "The first ten partners shipped into an app with more than 30 million monthly active users.",
             "Automated how partner apps are submitted and tested, with a GitHub App and Actions.",
             "Ran 30+ technical interviews for senior roles.",
@@ -156,13 +157,23 @@ export const CV: Cv = parseOrThrow(
       title: "Projects",
       items: [
         {
+          ref: "nauvid",
+          name: "nauvid",
+          role: "Founder",
+          dates: "Nov 2026 to present",
+          domain: "nauvid.com",
+          href: url("nauvid"),
+          // The owner, 30 Nov 2026, word for word.
+          text: "A design canvas whose main user is an AI agent: agents build the screens over MCP, people review by commenting on the exact element. From first commit to live billing in under six days. In its first week it carried five of my own projects: 86 designs and 800+ artboards. Agent-made pages run sandboxed on their own domain with no network access; backups are encrypted, with a restore tested every month.",
+        },
+        {
           ref: "tenderlift",
           name: "TenderLift",
           role: "Co-founder",
           dates: "Sep 2025 to present",
           domain: "tenderlift.ch",
           href: url("tenderlift"),
-          text: "Swiss public tenders, sorted by what a company can actually win. 30,000+ tenders read, 1,500 open on average (October 2026).",
+          text: "B2B AI product for Swiss public tenders, with paying customers. I build the product: LLM pipelines that read and score 30,000+ tenders in three languages, an evaluation setup that gates every model and prompt change, and a public MCP server so customers work with their tenders from their own AI tools.",
         },
         {
           ref: "studenti-rs",
@@ -182,7 +193,7 @@ export const CV: Cv = parseOrThrow(
           dates: "2026",
           domain: "fontalternatives.com",
           href: url("fontalternatives"),
-          text: "Free alternatives to paid typefaces. About 16,400 visits a month, all from search (mid-2026).",
+          text: "Free alternatives to paid typefaces. About 30,000 visits a month, mostly from search (October 2026).",
         },
         {
           ref: "zarez",

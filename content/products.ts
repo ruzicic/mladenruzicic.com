@@ -53,7 +53,7 @@ export const PRODUCTS: Product[] = parseOrThrow(
       name: "nauvid",
       url: "https://nauvid.com",
       status: "Live",
-      year: "2026",
+      year: "2026 to now",
       kind: "product",
       description: "A design canvas for AI agents, reviewed by people",
       story: "nauvid",

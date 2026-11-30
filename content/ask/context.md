@@ -629,8 +629,8 @@ The pictures were recreated in 2026 with invented data: no campus, building, dev
 ## His CV
 
 - His CV is a page of the site, /cv, with a PDF of it at /cv.pdf. (source: /cv)
-- The lines under his name on the CV: "Global Product Owner with an engineering background", then "Ticino, Switzerland". (source: /cv)
-- I'm most useful between the people with a problem and the technology that can solve it. Engineer since 2016, engineering manager from 2024, product owner since 2025. (source: /cv)
+- The lines under his name on the CV: "Product leader who builds", then "Ticino, Switzerland". (source: /cv)
+- Developer platforms, design systems and AI products, from first prototype to adoption. Engineer since 2016, engineering manager from 2024, product owner since 2025. (source: /cv)
 - Outside work hours, I build and run my own products. Swiss citizen. Languages: Serbian (native), English (fluent, my working language), Italian (B1). (source: /cv)
 
 ### Experience
@@ -640,13 +640,13 @@ The pictures were recreated in 2026 with invented data: no campus, building, dev
 - At ZF, as Global Product Owner: Own the vision, roadmap, and delivery of driver products for commercial vehicles, mobile, and in-vehicle, and keep their roadmaps aligned. (source: /cv)
 - At ZF, as Global Product Owner: Work with existing customers on what their drivers need and what the law asks of them, including the European rules on eco-driving. (source: /cv)
 - At ZF, Engineering Manager, UI Platform team, Jun 2024 to May 2025. (source: /cv)
-- At ZF, as Engineering Manager, UI Platform team: Led the team that built Velocity, the company's design system, and stayed about half hands-on. (source: /cv)
-- At ZF, as Engineering Manager, UI Platform team: At handover in May 2025, 50% of 300 engineers had adopted Velocity. (source: /cv)
+- At ZF, as Engineering Manager, UI Platform team: Built and led Velocity, the company's design system: wrote about 80% of the first 100,000 lines myself, then led the team that made it the standard for all new interfaces. (source: /cv)
+- At ZF, as Engineering Manager, UI Platform team: 11 teams migrated within six months. At handover in May 2025, 50% of 300 engineers had adopted Velocity. (source: /cv)
 - At ZF, Senior Software Engineer, then UI Platform Engineer, Oct 2023 to Jun 2024. (source: /cv)
 - At ZF, as Senior Software Engineer, then UI Platform Engineer: Joined as an individual contributor in the middle of a platform migration, wrote up why everyday interface work was slow, and proposed a shared design system. (source: /cv)
 - At ZF, as Senior Software Engineer, then UI Platform Engineer: Built its proof of concept, made the case for it across the organisation, and became technical lead of the new project, Velocity. (source: /cv)
 - Shopify, Senior Software Engineer, Apr 2021 to May 2023. (source: /cv)
-- At Shopify: Helped build Shop Minis from zero: small apps that other companies run inside the Shop app, with the SDK and CLI their developers use. (source: /cv)
+- At Shopify: Helped build Shop Minis from zero: Shopify's third-party developer platform inside the Shop app, with the SDK, CLI and review pipeline partner developers ship through. (source: /cv)
 - At Shopify: The first ten partners shipped into an app with more than 30 million monthly active users. (source: /cv)
 - At Shopify: Automated how partner apps are submitted and tested, with a GitHub App and Actions. (source: /cv)
 - At Shopify: Ran 30+ technical interviews for senior roles. (source: /cv)
@@ -663,9 +663,10 @@ The pictures were recreated in 2026 with invented data: no campus, building, dev
 
 ### Projects
 
-- TenderLift · Co-founder · Sep 2025 to present · tenderlift.ch: Swiss public tenders, sorted by what a company can actually win. 30,000+ tenders read, 1,500 open on average (October 2026). (source: /cv)
+- nauvid · Founder · Nov 2026 to present · nauvid.com: A design canvas whose main user is an AI agent: agents build the screens over MCP, people review by commenting on the exact element. From first commit to live billing in under six days. In its first week it carried five of my own projects: 86 designs and 800+ artboards. Agent-made pages run sandboxed on their own domain with no network access; backups are encrypted, with a restore tested every month. (source: /cv)
+- TenderLift · Co-founder · Sep 2025 to present · tenderlift.ch: B2B AI product for Swiss public tenders, with paying customers. I build the product: LLM pipelines that read and score 30,000+ tenders in three languages, an evaluation setup that gates every model and prompt change, and a public MCP server so customers work with their tenders from their own AI tools. (source: /cv)
 - studenti.rs · Owner and sole developer · Sep 2022 to present · studenti.rs: A student community in Serbia: 250,000 sign-ups since 2008 and 40,000 shared documents. I built the original, bought it back in 2022 and rebuilt it in 2026. (source: /cv)
-- FontAlternatives · Founder · 2026 · fontalternatives.com: Free alternatives to paid typefaces. About 16,400 visits a month, all from search (mid-2026). (source: /cv)
+- FontAlternatives · Founder · 2026 · fontalternatives.com: Free alternatives to paid typefaces. About 30,000 visits a month, mostly from search (October 2026). (source: /cv)
 - Zarez · Founder · 2026 · zarez.rs: A spelling checker for Serbian, in Latin and Cyrillic. (source: /cv)
 
 ### Mentoring

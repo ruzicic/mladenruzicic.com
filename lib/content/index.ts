@@ -563,13 +563,8 @@ function checkCv() {
         `${job.company} runs "${job.dates}", but content/work/${story.slug}.mdx gives ${months}.`
       )
   }
-  // The headline: his current role and where he lives, never an employer.
-  const zfRow = ABOUT.cv.rows.find((r) => r.ref === "zf-scalar")
-  if (!zfRow || !CV.headline.role.startsWith(zfRow.role))
-    fail(
-      src,
-      `the headline "${CV.headline.role}" does not start with the About CV's current role "${zfRow?.role}".`
-    )
+  // The headline: his positioning line (owner, 29 Nov 2026; it was his
+  // current role until then) and where he lives, never an employer.
   if (CV.headline.location !== SITE.location.label)
     fail(
       src,
