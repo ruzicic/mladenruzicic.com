@@ -71,7 +71,9 @@ async function firstTab(page: Page) {
 }
 
 async function expectArrived(page: Page, path: RegExp) {
-  await expect(page).toHaveURL(path)
+  // A client navigation to "/" (the heaviest page) can take longer than the
+  // default 5 s on CI's WebKit (failed there on 27 and 30 Nov 2026).
+  await expect(page).toHaveURL(path, { timeout: 15_000 })
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
   await expect
@@ -127,6 +129,8 @@ test("after a footer link, the first Tab lands at the top of the new page", asyn
 test("the name in the top block goes home from every other page", async ({
   page,
 }) => {
+  // Three trips home and two back: past the default budget on CI's WebKit.
+  test.slow()
   await gotoReady(page, "/about")
   await markDocument(page)
   for (const [from, next] of [

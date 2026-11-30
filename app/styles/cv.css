@@ -464,8 +464,11 @@
       display: none !important;
     }
 
+    /* The sheet through the frame: it must outrank the no-footer foot
+       (`shell.css`, `[data-footer="none"] [data-page-sheet]`), whose
+       bottom padding would otherwise push a blank page into the PDF. */
     & [data-page-frame],
-    & [data-page-sheet] {
+    & [data-page-frame] [data-page-sheet] {
       display: block;
       min-height: 0;
       padding: 0;
