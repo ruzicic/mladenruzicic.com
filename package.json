@@ -20,6 +20,7 @@
     "cv:pdf": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/ts-register.mjs scripts/cv-pdf.ts"
   },
   "dependencies": {
+    "@mdx-js/mdx": "^3.1.1",
     "@modelcontextprotocol/server": "2.4.0",
     "@oddbird/css-anchor-positioning": "0.10.2",
     "@vercel/speed-insights": "2.1.0",

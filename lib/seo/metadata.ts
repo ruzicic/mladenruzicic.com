@@ -103,6 +103,8 @@ export interface PageMetadataInput {
   type?: "article" | "website" | "profile"
   /** `YYYY-MM-DD`: `article:modified_time` for a story (as a DateTime). */
   modified?: string
+  /** `YYYY-MM-DD`: `article:published_time` for a post (as a DateTime). */
+  published?: string
   /**
    * Override the OG image. Omit it and Next uses the route's colocated
    * `opengraph-image.tsx`, which is what every route wants.
@@ -112,7 +114,9 @@ export interface PageMetadataInput {
    * top-level key at a time), so a route without its own image file ships no
    * `og:image`: the root `app/opengraph-image.tsx` does not cascade.
    */
-  image?: string
+  image?:
+    | string
+    | { url: string; width: number; height: number; alt: string; type?: string }
 }
 
 /**
@@ -127,6 +131,7 @@ export function pageMetadata({
   path,
   type = "article",
   modified,
+  published,
   image,
 }: PageMetadataInput): Metadata {
   const url = path === "/" ? site.url : new URL(path, site.url).toString()
@@ -141,7 +146,9 @@ export function pageMetadata({
   const suffixed = `${title} · ${site.name}`
   const bare = path === "/" || suffixed.length > TITLE_MAX
   const shared = bare ? title : suffixed
-  const images = image ? [{ url: image }] : undefined
+  const images = image
+    ? [typeof image === "string" ? { url: image } : image]
+    : undefined
   const person = {
     firstName: site.name.split(" ")[0],
     lastName: site.name.split(" ").slice(1).join(" "),
@@ -153,6 +160,7 @@ export function pageMetadata({
       ? {
           type: "article",
           authors: [`${site.url}/about`],
+          ...(published ? { publishedTime: dateTime(published) } : null),
           ...(modified ? { modifiedTime: dateTime(modified) } : null),
           locale: "en_US",
           siteName: site.name,

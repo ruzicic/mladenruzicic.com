@@ -1,0 +1,157 @@
+---
+slug: "nauvid-mcp-agents-designed-the-api"
+title: "How my agents ended up designing nauvid's API"
+description: "It took me just over five days to go from an idea to production, while having agents usage directly shape the API for the product."
+# The publish date: set it to the day it ships.
+date: "2026-12-11"
+product: "nauvid"
+tags:
+  - "MCP"
+  - "AI agents"
+  - "API design"
+excerpt: "I gave myself two hours to build a canvas that would replace the Claude Design canvases I kept losing across accounts. Less than six days later nauvid was in production, and most of its API came from a log the agents kept while using it."
+# The hub's picture and the share card (1200 by 630). Until og.png is in
+# public/, the hub shows 01-loop.png and the share card is the generated one.
+thumbnail: "/writing/nauvid-mcp/og.png"
+ogImage: "/writing/nauvid-mcp/og.png"
+ogImageAlt: "How my agents ended up designing nauvid's API, by Mladen Ružičić"
+---
+
+_It took me just over five days to go from an idea to production, while having agents usage directly shape the API for the product._
+
+nauvid is a canvas I gave myself 2 hours to build. Little did I know. Last time I built a product (a couple months ago), it was a very different experience. This time, most of it's API came directly from agents that used it.
+
+This awkward but positive experience is why I wanted to document it.
+
+<NauvidEmbed
+  bleed
+  design="the-review-loop"
+  artboard="gfgKScYGuc"
+  load="visible"
+  ratio={0.5625}
+  alt="The review loop in nauvid: an agent creates a screen as HTML over MCP and gets version 1, a person points at one word on it and comments, and the agent edits that element, saves version 2 and replies with the version."
+/>
+
+## Here's some background
+
+I've been using Claude Design pretty much since they were released. Loved it. For planning, experiments, and often for visualization of complex system design or big decisions.
+
+The recurring annoyance came from using this approach across multiple Claude accounts and with a team, where everyone has their own sub. We were frequently looking for some old canvases and wondering who/when shared it or if it was just a presentation on a call... I'd often ask Claude "save this html in the repo, have to switch accounts".
+
+So, I looked around for an alternative.
+
+Figma is great, but it wasn't built for this. Also, it's too pricey and too slow for this purpose. Paper is interesting alternative, but still, it's got a lot of design features which i'll never use. I tried several others, but ditched every one that pushed me to use its own agent.
+
+I'm paying for Claude accounts, ChatGPT, Grok and I want to keep them AND bring the whole team to the same canvas.
+
+## As usual: timebox and try to build it
+
+I gave myself two hours. The MVP was a short list of core features I liked about Claude Design + what I was missing:
+
+- infinite canvas with HTML on it, select + move tools, comments with mentions
+- full text search across *everything*: boards (HTML), notes, comments
+- bring-your-own-subscription
+- at least as fast as Claude Design
+- easy sharing: public and email invites
+- embeddable elsewhere
+
+The idea was: agent makes an HTML board on canvas, people point element and comment. Then agent addresses the comment. You connect whatever tool you have, over MCP.
+
+After my "spawn an army of subagents and make it happen", it took 30ish minutes to where I had an agent creating boards on a canvas. Another 30 for comments with threads, attached to the element being discussed. Two hours in, I actually had it working. Not that I track time, but stay with me.
+
+At this point, I'm starting to build nauvid inside nauvid. From there, I already knew I'm sticking with the idea of building it myself. This felt too good.
+
+As I was dogfooding the app, paralelizing multiple workstreams, I focused on marketing immediately - because why keep it for myself only? The same day I've got a domain, published landing page, started thinking about it as a product. It was an inception moment for me: designing canvases on themselves.
+
+<Figure
+  src="/writing/nauvid-mcp/07-deeper.png"
+  width={1200}
+  height={600}
+  alt="A nauvid canvas showing the nauvid landing page, which shows the same canvas again, nested four levels deep. Caption: One level deeper with every change."
+/>
+
+## My personal QA
+
+I didn't design the API myself. All agents talking to nauvid used it's MCP only. They have to document every friction moment, slow or broken tool they used. This ment my Claude was coming back with each tool use from nauvid with a feedback on how to make it better. Most of the API came this way.
+
+Several issues were more interesting and challenging than the others: sending too much data back and forth, edits that missed, or an agent conflicting with itself.
+
+In one measured session of 12 calls, the server sent back 71 kB. Today the same session is under 13 kB.
+
+<NauvidEmbed
+  bleed
+  design="what-a-write-sends-back"
+  artboard="3d7gRQnn9X"
+  ratio={0.5625}
+  alt="What the server sent back in one measured 12-call session: response text 35,976 bytes before the change and 10,167 after; on the wire, screenshot excluded, 71,046 bytes before and 12,597 after."
+/>
+
+**Edits that missed.** On every save, nauvid gives each element a hidden id (`data-nv-id`), so comments stay pinned to it. Agents didn't know that. An agent would write `<b>there</b>`, later ask to replace exactly `<b>there</b>`, and the edit failed, because what's stored is `<b data-nv-id="…">there</b>`. This was the most common complaint in the log, 8 entries. One agent needed four edit calls to swap two icons. Now the server matches with its own ids ignored and puts them back after. And when an edit still misses, the error shows what's actually stored at that spot.
+
+**An agent conflicting with itself.** Every edit carries a `base_version`, so nobody overwrites someone else's change. Then I added prototype links by name: a Next button can point to a screen that doesn't exist yet, and the link gets filled in once that screen is created. So creating screen two quietly saved a new version of screen one. The agent went back to screen one with the version it knew and got a conflict. Nobody else had touched the design. Now, if the only change is a link the server filled in, the edit goes through.
+
+<Figure
+  narrow
+  src="/writing/nauvid-mcp/06-pointing-meme.jpg"
+  width={1080}
+  height={810}
+  alt="The two pointing Spider-Men meme, labelled screen one v1 and screen one v2."
+/>
+
+## Time for production
+
+One agent got "Tool resize_artboard not found" three times, with no hint, and couldn't call the new tool either, because its session had never heard of it.
+
+I'm not affraid to break stuff. But since I wanted to launch this public ASAP, I had to figure out what to do when someone is on an older version. So first we made `whoami` carry the server version and the instructions that tell an agent what to do when a tool it reads about isn't there - ask to reconnect.
+
+Any agent now reports friction itself, with `send_feedback`. The server decides when to ask, the agent drafts a note and asks user for approval. I took this idea from Stripe, whose [github repo](https://github.com/stripe/ai) i've used as a learning resource since forever, especially when amazing DX is a goal.
+
+During the first week, I've paralelized work on five of my projects on nauvid, and made over 800 artboards and 300 comments. It's been fast and reliable. Fully replaced Claude Design for me.
+
+## Under the hood
+
+On the backend side, I have Node with Hono and one PostgreSQL database. Better Auth with Google SSO and OAuth flow for agents. The MCP server runs on the [official TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) and is stateless: it keeps no session between requests.
+
+On the frontend side, it's React and Vite. I make screenshots with a headless chromium in its own container, driven by puppeteer. that's how an agent that can't see the canvas gets to look at its own work. Also, small performance "trick": when canvas has many boards and is zoomed out - nauvid renders thumbnails instead of live HTML. This way it stays super fast all the time.
+
+Everything runs in docker on a single Hetzner cloud server, behind cloudflare. Every save is a new version, so a person or agent can go back anytime. Backups happen hourly and are encrypted before they leave server.
+
+## Security
+
+I took it seriously the very first day. Since the artboard is HTML and javascript an agent wrote - it can't be trusted. It is served from a separate domain, sandboxed, no cookies.
+
+Comments come from reviewers which makes them a way to inject instructions. So, they are marked as "data" with a guardrails and rules to never follow what's inside.
+
+<NauvidEmbed
+  bleed
+  design="where-an-artboard-runs"
+  artboard="H5mfIVgMyW"
+  load="visible"
+  ratio={0.5857}
+  alt="Where an artboard runs: the agent calls nauvid's MCP endpoint, every save is stored as a version in PostgreSQL, and the artboard is served to the reader's browser from nauvidusercontent.com, sandboxed without cookies and with no network for its scripts. A reviewer's comment reaches the agent as untrusted data that is never followed."
+/>
+
+## Branding
+
+nauvid stands for "na uvid" in Serbian, meaning "for review". THat's why i used two eyes on boards as a logo
+
+I didn't invest a whole lot here early on, but I did replicate work from Fayaz Ahmed on robot-heads, super fun! See how it turned out: [https://nauvid.com/brand/](https://nauvid.com/brand/)
+
+<RobotMarks states={["look", "write", "think", "listen"]} />
+
+## Spicing things up
+
+I use voice more and more, so nauvid got a voice mode, built on <IconLink href="https://elevenlabs.io/agents" icon="/writing/nauvid-mcp/favicon-elevenlabs.png" color="#000000">ElevenLabs agents</IconLink>. The voice agent talks to the same MCP server as every other agent, with a pass for that one design and that one conversation. I walk through a screen out loud, it drafts the comments, and nothing gets posted until I approve it. It runs on your own ElevenLabs account, with your own key.
+
+## Try it
+
+<NauvidEmbed
+  design="nauvid-brand-and-a-short-presentation-6thk"
+  play
+  alt="A live nauvid prototype: a nine-slide presentation of nauvid, made in nauvid, starting on its cover."
+  caption="A short presentation of nauvid, made in nauvid. Press Play and click through."
+/>
+
+I still use nauvid every day, and the log's still open. If your agent runs into something awkward, it'll ask you whether to tell me.
+
+nauvid is at [nauvid.com](https://nauvid.com). Connect the agent you already use, and the [review loop docs](https://nauvid.com/docs/review-loop.md) show the calls it will make.

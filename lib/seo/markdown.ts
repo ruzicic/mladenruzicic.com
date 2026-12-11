@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs"
+import { join } from "node:path"
+
 import {
   getAbout,
   getAsk,
@@ -7,6 +10,8 @@ import {
   getHome,
   getMentoring,
   getPeopleForCompany,
+  getPost,
+  getPosts,
   getPress,
   getProduct,
   getProducts,
@@ -18,12 +23,15 @@ import {
   getTestimonialPile,
   getWorkBySlug,
   getWorkPage,
+  getWritingPage,
+  withoutDrafts,
 } from "@/lib/content"
 import { dropPlaceholderLines } from "@/lib/content/placeholder"
 import {
   columnStills,
   nauvidPageUrl,
   paragraphText,
+  postDate,
   type Link,
   type Product,
   type RichText,
@@ -614,6 +622,99 @@ export function storyDoc(slug: string): MarkdownDoc | undefined {
 }
 
 /* -------------------------------------------------------------------------- */
+/* /writing/<slug>: the posts                                                */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * A post's MDX as plain markdown: the draft slots go, a `<Figure>` whose
+ * file is on disk becomes an image (one still to come is left out), the
+ * other components become plain links and words, and links to this site
+ * become absolute.
+ */
+function postMarkdown(body: string): string {
+  return (
+    withoutDrafts(body)
+      .replace(/<Figure\b([^>]*)\/>/g, (_, attrs: string) => {
+        const src = /\bsrc="([^"]+)"/.exec(attrs)?.[1]
+        const alt = /\balt="([^"]*)"/.exec(attrs)?.[1] ?? ""
+        return src && existsSync(join(process.cwd(), "public", src))
+          ? `![${alt}](${absolute(src)})`
+          : ""
+      })
+      // `IconLink`: a plain link (the favicon is decoration).
+      .replace(
+        /<IconLink\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/IconLink>/g,
+        (_, href: string, text: string) => `[${text}](${href})`
+      )
+      // `MarkEmbed`: the still, linked to the product.
+      .replace(/<MarkEmbed\b([^>]*)\/>/g, (_, attrs: string) => {
+        const href = /\bhref="([^"]+)"/.exec(attrs)?.[1] ?? ""
+        const label = /\blabel="([^"]+)"/.exec(attrs)?.[1] ?? href
+        const src = /\bsrc="([^"]+)"/.exec(attrs)?.[1]
+        return src
+          ? `[![${label}](${absolute(`${src}.png`)})](${href})`
+          : `[${label}](${href})`
+      })
+      // `NauvidEmbed`: a link to the design's public page.
+      .replace(/<NauvidEmbed\b([^>]*)\/>/g, (_, attrs: string) => {
+        const design = /\bdesign="([^"]+)"/.exec(attrs)?.[1] ?? ""
+        const caption = /\bcaption="([^"]*)"/.exec(attrs)?.[1]
+        const alt = /\balt="([^"]*)"/.exec(attrs)?.[1] ?? design
+        return `[${caption ?? alt}](https://nauvid.com/p/${design})`
+      })
+      // `RobotMarks`: the live marks, as a link to nauvid's brand page.
+      .replace(/<RobotMarks\b[^>]*\/>/g, "[nauvid's mark, live](https://nauvid.com/brand/)")
+      // `<u>`: underlined for weight on the page; plain words here.
+      .replace(/<\/?u>/g, "")
+      .replace(/\]\((\/[^)]*)\)/g, (_, path: string) => `](${absolute(path)})`)
+      .replace(/\n{3,}/g, "\n\n")
+      .trim()
+  )
+}
+
+/** `/writing`: every post, newest first. */
+function writingIndexDoc(): MarkdownDoc {
+  const copy = getWritingPage()
+  const posts = getPosts()
+  return {
+    title: copy.seo.title,
+    description: copy.seo.description,
+    path: "/writing",
+    updated: posts[0] ? (posts[0].updated ?? posts[0].date) : LAST_UPDATED,
+    body: lines(
+      `# ${copy.title}`,
+      "",
+      byline(),
+      "",
+      posts.map(
+        (p) =>
+          `- [${p.title}](${canonical(`/writing/${p.slug}`)}), ${postDate(p.date)}: ${p.description}`
+      ),
+      ""
+    ),
+  }
+}
+
+export function postDoc(slug: string): MarkdownDoc | undefined {
+  const post = getPost(slug)
+  if (!post) return undefined
+  return {
+    title: post.title,
+    description: post.description,
+    path: `/writing/${post.slug}`,
+    updated: post.updated ?? post.date,
+    body: lines(
+      `# ${post.title}`,
+      "",
+      `By [${site.name}](${site.url}), ${postDate(post.date)}.`,
+      "",
+      postMarkdown(post.body),
+      ""
+    ),
+  }
+}
+
+/* -------------------------------------------------------------------------- */
 /* /mentoring                                                                 */
 /* -------------------------------------------------------------------------- */
 
@@ -855,6 +956,9 @@ export function markdownDoc(route: string): MarkdownDoc | undefined {
   if (route === "cv") return cvDoc()
   if (route === "press") return pressDoc()
   if (route.startsWith("work/")) return storyDoc(route.slice("work/".length))
+  if (route === "writing") return writingIndexDoc()
+  if (route.startsWith("writing/"))
+    return postDoc(route.slice("writing/".length))
   return undefined
 }
 
@@ -960,6 +1064,7 @@ export function llmsTxt(): string {
     `- [All work](${markdownUrl("/work")}): ${getWorkPage().seo.description}`,
     `- [About](${markdownUrl("/about")}): ${getAbout().seo.description}`,
     `- [CV](${markdownUrl("/cv")}): his CV: experience, projects, mentoring and skills. Also [as a PDF](${absolute(getCv().download.href)})`,
+    `- [Writing](${markdownUrl("/writing")}): ${getWritingPage().seo.description}`,
     `- [Mentoring](${markdownUrl("/mentoring")}): ${mentoring.title}`,
     `- [Press](${markdownUrl("/press")}): Short bio, one-liners, facts and headshot, ready to copy.`,
     "",
@@ -971,6 +1076,13 @@ export function llmsTxt(): string {
     "",
     getStories().map(
       (s) => `- [${s.title}](${markdownUrl(`/work/${s.slug}`)}): ${s.line}`
+    ),
+    "",
+    "## Writing",
+    "",
+    getPosts().map(
+      (p) =>
+        `- [${p.title}](${markdownUrl(`/writing/${p.slug}`)}): ${p.description}`
     ),
     "",
     "## Mentoring",
@@ -1037,6 +1149,10 @@ export function llmsFullTxt(): string {
       cvDoc(),
       workIndexDoc(),
       ...stories,
+      writingIndexDoc(),
+      ...getPosts()
+        .map((p) => postDoc(p.slug))
+        .filter((d): d is MarkdownDoc => Boolean(d)),
       mentoringDoc(),
       pressDoc(),
     ]

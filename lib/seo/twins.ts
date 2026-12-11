@@ -1,4 +1,4 @@
-import { STORY_SLUGS } from "@/lib/content/schema"
+import { POST_SLUGS, STORY_SLUGS } from "@/lib/content/schema"
 
 /**
  * Every markdown twin, as `/md/<route>` segments (`index` is `/`).
@@ -14,6 +14,8 @@ export const TWIN_ROUTES: readonly string[] = [
   "index",
   "work",
   ...STORY_SLUGS.map((slug) => `work/${slug}`),
+  "writing",
+  ...POST_SLUGS.map((slug) => `writing/${slug}`),
   "mentoring",
   "about",
   "cv",

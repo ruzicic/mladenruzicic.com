@@ -265,7 +265,13 @@ test.describe("ZF: the only public figure is 50% of 300 engineers", () => {
     for (const path of ["/work/zf-scalar.md", "/llms-full.txt", "/llms.txt"]) {
       const res = await request.get(path)
       expect(res.ok(), path).toBe(true)
-      expect(await res.text(), path).not.toMatch(COUNT)
+      // The posts inlined in `/llms-full.txt` are not about ZF: the nauvid
+      // post's "fifty boards on screen" is not the component count.
+      const text = (await res.text()).replace(
+        /<!-- \S+\/writing\/[\s\S]*?(?=\n---\n|$)/g,
+        ""
+      )
+      expect(text, path).not.toMatch(COUNT)
     }
     const context = readFileSync(
       join(process.cwd(), "content", "ask", "context.md"),

@@ -50,7 +50,7 @@ test("the footer's text and links are identical on all seven page types", async 
   }
 })
 
-test("the footer's content: ask, contact, newsletter, six links, the clock", async ({
+test("the footer's content: ask, contact, newsletter, seven links, the clock", async ({
   page,
 }) => {
   await gotoReady(page, "/mentoring")
@@ -88,6 +88,7 @@ test("the footer's content: ask, contact, newsletter, six links, the clock", asy
   await expect(links).toHaveText([
     "Home",
     "All work",
+    "Writing",
     "Mentoring",
     "About",
     "CV",
@@ -95,19 +96,20 @@ test("the footer's content: ask, contact, newsletter, six links, the clock", asy
   ])
   await expect(links.nth(0)).toHaveAttribute("href", "/")
   await expect(links.nth(1)).toHaveAttribute("href", "/work")
-  await expect(links.nth(2)).toHaveAttribute("href", "/mentoring")
-  await expect(links.nth(3)).toHaveAttribute("href", "/about")
+  await expect(links.nth(2)).toHaveAttribute("href", "/writing")
+  await expect(links.nth(3)).toHaveAttribute("href", "/mentoring")
+  await expect(links.nth(4)).toHaveAttribute("href", "/about")
   // The CV (owner, 17 Nov 2026): the page, which offers the PDF; About's
   // button still downloads the file.
-  await expect(links.nth(4)).toHaveAttribute("href", "/cv")
-  await expect(links.nth(4)).not.toHaveAttribute("download", /.*/)
-  await expect(links.nth(4)).not.toHaveAttribute("target", /.*/)
-  await expect(links.nth(5)).toHaveAttribute(
+  await expect(links.nth(5)).toHaveAttribute("href", "/cv")
+  await expect(links.nth(5)).not.toHaveAttribute("download", /.*/)
+  await expect(links.nth(5)).not.toHaveAttribute("target", /.*/)
+  await expect(links.nth(6)).toHaveAttribute(
     "href",
     "https://github.com/ruzicic"
   )
-  await expect(links.nth(5)).toHaveAttribute("rel", /\bme\b/)
-  await expect(links.nth(5)).toHaveAttribute("target", "_blank")
+  await expect(links.nth(6)).toHaveAttribute("rel", /\bme\b/)
+  await expect(links.nth(6)).toHaveAttribute("target", "_blank")
 
   const text = await footer.innerText()
   expect(text).not.toMatch(/last updated/i)

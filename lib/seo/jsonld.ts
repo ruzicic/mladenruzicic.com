@@ -5,12 +5,16 @@ import {
   getHome,
   getMedia,
   getMentoring,
+  getPost,
+  getPosts,
   getPress,
   getProduct,
   getSite,
   getStory,
   getWorkPage,
+  getWritingPage,
 } from "@/lib/content"
+import { postOgImage } from "@/lib/content/post-media"
 import {
   columnStills,
   nauvidPageUrl,
@@ -615,6 +619,91 @@ export function storyJsonLd(slug: string) {
       HOME_CRUMB,
       { name: workPage.seo.title, path: "/work" },
       { name: entry.title, path },
+    ]),
+    ...core(),
+  ])
+}
+
+/** `/writing`: a CollectionPage over the posts, newest first. */
+export function writingJsonLd() {
+  const copy = getWritingPage()
+  const posts = getPosts()
+  const listId = `${canonical("/writing")}#list`
+  return graph([
+    webPageNode(
+      "CollectionPage",
+      "/writing",
+      copy.seo.title,
+      copy.seo.description,
+      { mainEntity: ref(listId), about: ref(ID.person) }
+    ),
+    {
+      "@type": "ItemList",
+      "@id": listId,
+      name: copy.title,
+      numberOfItems: posts.length,
+      itemListOrder: "https://schema.org/ItemListOrderDescending",
+      itemListElement: posts.map((post, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: post.title,
+        description: post.description,
+        url: canonical(`/writing/${post.slug}`),
+      })),
+    },
+    breadcrumbNode("/writing", [
+      HOME_CRUMB,
+      { name: copy.seo.title, path: "/writing" },
+    ]),
+    ...core(),
+  ])
+}
+
+/** A post: the page, its Article (by the site's Person), the crumbs. */
+export function postJsonLd(slug: string) {
+  const post = getPost(slug)
+  if (!post) return undefined
+  const path = `/writing/${post.slug}`
+  const url = canonical(path)
+  const modified = dateTime(post.updated ?? post.date)
+  const card = postOgImage(post)
+  const about =
+    post.product && getProduct(post.product)
+      ? [ref(ID.entity(post.product))]
+      : undefined
+  return graph([
+    webPageNode("WebPage", path, post.title, post.description, {
+      mainEntity: ref(`${url}#article`),
+      dateModified: modified,
+      ...(about ? { about } : null),
+    }),
+    {
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: post.title,
+      description: post.description,
+      url,
+      mainEntityOfPage: ref(ID.page(path)),
+      isPartOf: ref(ID.website),
+      author: ref(ID.person),
+      publisher: ref(ID.person),
+      datePublished: dateTime(post.date),
+      dateModified: modified,
+      inLanguage: "en",
+      image: {
+        "@type": "ImageObject",
+        url: `${ORIGIN}${card.url}`,
+        width: card.width,
+        height: card.height,
+        caption: card.alt,
+      },
+      ...(about ? { about } : null),
+      ...(post.tags?.length ? { keywords: post.tags.join(", ") } : null),
+    },
+    breadcrumbNode(path, [
+      HOME_CRUMB,
+      { name: getWritingPage().seo.title, path: "/writing" },
+      { name: post.title, path },
     ]),
     ...core(),
   ])

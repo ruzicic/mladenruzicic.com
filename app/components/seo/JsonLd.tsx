@@ -3,15 +3,20 @@ import {
   cvJsonLd,
   homeJsonLd,
   mentoringJsonLd,
+  postJsonLd,
   pressJsonLd,
   serializeJsonLd,
   storyJsonLd,
   workJsonLd,
+  writingJsonLd,
 } from "@/lib/seo/jsonld"
 
 type JsonLdProps =
-  | { page: "home" | "work" | "mentoring" | "about" | "cv" | "press" }
+  | {
+      page: "home" | "work" | "mentoring" | "about" | "cv" | "press" | "writing"
+    }
   | { page: "story"; slug: string }
+  | { page: "post"; slug: string }
 
 /**
  * The page's structured data: one `<script type="application/ld+json">`
@@ -26,14 +31,17 @@ export function JsonLd(props: JsonLdProps) {
   const data =
     props.page === "story"
       ? storyJsonLd(props.slug)
-      : {
-          home: homeJsonLd,
-          work: workJsonLd,
-          mentoring: mentoringJsonLd,
-          about: aboutJsonLd,
-          cv: cvJsonLd,
-          press: pressJsonLd,
-        }[props.page]()
+      : props.page === "post"
+        ? postJsonLd(props.slug)
+        : {
+            home: homeJsonLd,
+            work: workJsonLd,
+            mentoring: mentoringJsonLd,
+            about: aboutJsonLd,
+            cv: cvJsonLd,
+            press: pressJsonLd,
+            writing: writingJsonLd,
+          }[props.page]()
   if (!data) return null
   return (
     <script

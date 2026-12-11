@@ -37,6 +37,9 @@ export const STORY_SLUGS = [
   "wolkabout",
 ] as const
 
+/** The posts, `/writing/<slug>` (`POST_SLUGS`, `lib/content/schema-writing.ts`). */
+export const POST_SLUGS = ["nauvid-mcp-agents-designed-the-api"] as const
+
 /**
  * The pages without the site's chrome: `/cv` is only the CV (owner, 17 Nov
  * 2026), with its own top row (Close CV, Download PDF), no Ask, no name in
@@ -53,6 +56,8 @@ export const PAGES = [
   "/cv",
   "/press",
   ...STORY_SLUGS.map((s) => `/work/${s}`),
+  "/writing",
+  ...POST_SLUGS.map((s) => `/writing/${s}`),
 ] as const
 
 /* -------------------------------------------------------------------------- */

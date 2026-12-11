@@ -14,6 +14,7 @@ import { MENTORING } from "@/content/pages/mentoring"
 import { NOT_FOUND } from "@/content/pages/not-found"
 import { DAY_JOB_TEAM, OWN_PRODUCT_ROLE, PRESS } from "@/content/pages/press"
 import { WORK_PAGE } from "@/content/pages/work"
+import { WRITING_PAGE } from "@/content/pages/writing"
 import { PEOPLE } from "@/content/people"
 import { PRODUCTS } from "@/content/products"
 import { SITE } from "@/content/site"
@@ -25,6 +26,8 @@ import {
   errorPageSchema,
   nauvidPageUrl,
   parseOrThrow,
+  POST_SLUGS,
+  postFrontmatterSchema,
   PRODUCT_SLUGS,
   STORY_SLUGS,
   VIDEO_PATH,
@@ -40,6 +43,7 @@ import {
   type Mentoring,
   type NotFound,
   type Person,
+  type Post,
   type Press,
   type Product,
   type ProductMark,
@@ -52,6 +56,7 @@ import {
   type Testimonial,
   type WorkEntry,
   type WorkPage,
+  type WritingPage,
 } from "./schema"
 import { isLightTile, readTileArt } from "./tile-art"
 
@@ -91,6 +96,68 @@ function loadWork(): WorkEntry[] {
 }
 
 const WORK = loadWork()
+
+const WRITING_DIR = join(process.cwd(), "content", "writing")
+
+/**
+ * `<Draft>…</Draft>`: the owner's open slots in a post that is not out yet
+ * (`app/components/writing/Draft.tsx`). Shown on the page while he writes;
+ * dropped from every mirror; refused in a production build.
+ */
+const DRAFT_BLOCK = /<Draft>[\s\S]*?<\/Draft>/g
+
+/**
+ * The posts in `content/writing/*.mdx`, in `POST_SLUGS` order (newest
+ * first). Same shape as the work entries: front matter validated by zod,
+ * the body kept as MDX text for `PostBody` and the mirrors.
+ */
+function loadPosts(): Post[] {
+  const files = existsSync(WRITING_DIR)
+    ? readdirSync(WRITING_DIR).filter((f) => f.endsWith(".mdx"))
+    : []
+  const posts = files.map((file) => {
+    const source = join("content", "writing", file)
+    const raw = readFileSync(join(WRITING_DIR, file), "utf8")
+    const { data, content } = matter(raw)
+    const frontmatter = parseOrThrow(postFrontmatterSchema, data, source)
+    if (frontmatter.slug !== file.replace(/\.mdx$/, ""))
+      fail(
+        source,
+        `frontmatter slug "${frontmatter.slug}" does not match the filename.`
+      )
+    if (
+      frontmatter.product &&
+      !PRODUCTS.some((p) => p.slug === frontmatter.product)
+    )
+      fail(
+        source,
+        `product "${frontmatter.product}" is not in content/products.ts.`
+      )
+    const body = content.trim()
+    // A draft slot must never go live: a production deploy with one left
+    // fails here (preview builds and local builds show it).
+    if (process.env.VERCEL_ENV === "production" && body.includes("<Draft>"))
+      fail(
+        source,
+        "still holds a <Draft> slot; fill it or delete it before shipping."
+      )
+    return { ...frontmatter, body }
+  })
+  for (const slug of POST_SLUGS)
+    if (!posts.some((p) => p.slug === slug))
+      throw new Error(
+        `content/writing/${slug}.mdx is missing (listed in POST_SLUGS).`
+      )
+  return POST_SLUGS.map((slug) => posts.find((p) => p.slug === slug) as Post)
+}
+
+/** A post body without its draft slots: what the mirrors and checks read. */
+export function withoutDrafts(body: string): string {
+  return body
+    .replace(DRAFT_BLOCK, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+}
 
 /* -------------------------------------------------------------------------- */
 /* Cross-references: everything zod cannot see from inside one file          */
@@ -386,12 +453,15 @@ function checkNoPlaceholders() {
   }
   for (const entry of WORK)
     scan(`content/work/${entry.slug}.mdx body`, entry.body)
+  for (const post of POSTS)
+    scan(`content/writing/${post.slug}.mdx body`, withoutDrafts(post.body))
   scan("content/pages/home.ts", HOME)
   scan("content/pages/about.ts", ABOUT)
   scan("content/pages/mentoring.ts", MENTORING)
   scan("content/pages/press.ts", PRESS)
   scan("content/pages/cv.ts", CV)
   scan("content/pages/work.ts", WORK_PAGE)
+  scan("content/pages/writing.ts", WRITING_PAGE)
   scan("content/pages/not-found.ts", NOT_FOUND)
   scan("content/pages/error.ts", ERROR_PAGE)
   scan("content/products.ts", PRODUCTS)
@@ -626,6 +696,8 @@ function cvSentences(cv: Cv): string[] {
   return out.flatMap((t) => t.split(/(?<=\.) /))
 }
 
+const POSTS = loadPosts()
+
 crossCheck()
 checkPress()
 checkCv()
@@ -822,6 +894,21 @@ export function getStory(slug: string): Story | undefined {
 /** Is this slug one of the nine stories? */
 export function isStorySlug(slug: string): slug is StorySlug {
   return (STORY_SLUGS as readonly string[]).includes(slug)
+}
+
+/** `/writing`: the hub's words. */
+export function getWritingPage(): WritingPage {
+  return WRITING_PAGE
+}
+
+/** Every post, newest first (`POST_SLUGS` order). */
+export function getPosts(): Post[] {
+  return POSTS
+}
+
+/** One post, or `undefined`. */
+export function getPost(slug: string): Post | undefined {
+  return POSTS.find((p) => p.slug === slug)
 }
 
 /** The employers in `content/companies.ts`, newest first. */

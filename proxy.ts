@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 
-import { STORY_SLUGS } from "@/lib/content/schema"
+import { POST_SLUGS, STORY_SLUGS } from "@/lib/content/schema"
 import { DISCOVERY_LINKS } from "@/lib/mcp/info"
 import { isTwinRoute, markdownNotFound } from "@/lib/seo/twins"
 import { SITE } from "@/content/site"
@@ -37,7 +37,15 @@ import { SITE } from "@/content/site"
 
 const SITE_URL = SITE.url
 
-const TWINNED = new Set(["/", "/work", "/mentoring", "/about", "/cv", "/press"])
+const TWINNED = new Set([
+  "/",
+  "/work",
+  "/writing",
+  "/mentoring",
+  "/about",
+  "/cv",
+  "/press",
+])
 
 /** `/` has no path segment, so its twin is `/md/index` (`/index.md`). */
 const mdPath = (pathname: string) =>
@@ -62,6 +70,9 @@ const NO_ROUTE = "/_no-such-page"
 
 const isStory = (slug: string) =>
   (STORY_SLUGS as readonly string[]).includes(slug)
+
+const isPost = (slug: string) =>
+  (POST_SLUGS as readonly string[]).includes(slug)
 
 export function proxy(request: NextRequest) {
   const accept = request.headers.get("accept") ?? ""
@@ -105,7 +116,27 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  const twinned = TWINNED.has(pathname) || pathname.startsWith("/work/")
+  // `/writing/<slug>`: the posts, like the stories (an unknown slug is the
+  // same 404). Deeper paths, the OG image and the posts' pictures
+  // (`public/writing/…`), are not matched here at all.
+  if (pathname.startsWith("/writing/")) {
+    const rest = pathname.slice("/writing/".length)
+    if (METADATA_SEGMENTS.has(rest) || rest.includes("/"))
+      return NextResponse.next()
+    if (!isPost(rest)) {
+      if (prefersMarkdown(accept)) return markdownNotFound(SITE_URL)
+      const url = request.nextUrl.clone()
+      url.pathname = NO_ROUTE
+      const notFound = NextResponse.rewrite(url)
+      notFound.headers.set("Vary", "Accept")
+      return notFound
+    }
+  }
+
+  const twinned =
+    TWINNED.has(pathname) ||
+    pathname.startsWith("/work/") ||
+    pathname.startsWith("/writing/")
 
   if (!twinned) return NextResponse.next()
 
@@ -171,11 +202,13 @@ export const config = {
   matcher: [
     "/",
     "/work",
+    "/writing",
     "/mentoring",
     "/about",
     "/cv",
     "/press",
     "/work/:slug",
+    "/writing/:slug",
     "/md/:path*",
     "/:path*.md",
   ],

@@ -339,6 +339,12 @@ export const MEDIA: Record<
     blurDataURL:
       "data:image/webp;base64,UklGRsIAAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSEYAAAABT6CgbRumJV6KA/QPiYhI9JuLYBPbVpyW9kCWmsFBNg+UaEABDhCB6xiI6H/OD3qoGeI6d2ijAJffC3CdO7RRM8Q1P+gBVlA4IFYAAADwAQCdASoQABAAAsBMJaQAAujcot8mUAAA/vkalq1xSyA/xh7vax55+iQOTj5/TggFP8zq8xIuLfyvi9TVwA4mfH8s7dzbWGubt03I0J5MCUvF54AAAA==",
   },
+  "/static/work/nauvid/favicon-mladenruzicic.png": {
+    width: 32,
+    height: 32,
+    blurDataURL:
+      "data:image/webp;base64,UklGRvQAAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSEoAAAABX6CojRQ4tyca0MiLiAgc+RwuSbCJbNsJwQh99oETLCABCfS5zLD26DAQ0f8JqC5o4+2BPt1v6OoXWP3+/VqPB7p6++jTZIAmBFZQOCCEAAAA0AIAnQEqEAAQAALATCWkAA+FKYB+sxgm8/3rXhFQAAD++crnmBlbGOR5jwkboYI/E2MP51pWjhQQMCMsBRlH58j6dRfXs39frT8eH452GDMGkbAXS7ooUc7AZXVUkDoAiXsu3jX97uT5+F5W+hnG8kq37i+G7QcTy0Zscpsdteb/hgAA",
+  },
   "/static/work/nauvid/scroll.webp": {
     width: 720,
     height: 4182,
