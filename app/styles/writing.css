@@ -1,0 +1,492 @@
+/* Geist's italic, for `_emphasis_` in a post (2026-12-06, the owner's
+   "Fun fact" aside). The site's text face has no italic and the site
+   draws no synthetic one; this file is cut like the others (app/fonts.ts:
+   `Geist-Italic[wght].woff2`, the same Latin ranges, `wght` 400 to 600).
+   Loaded only where a post sets italic text. */
+@font-face {
+  font-family: "Geist Post Italic";
+  src: url("../fonts/geist-sans-italic-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------------------
+   /writing/<slug>: a post in the text column, in the About board's language
+   (the serif title, a mono meta line, running text in `--text-page`).
+   Imported by app/components/writing/PostBody.tsx.
+   --------------------------------------------------------------------------- */
+
+.wr-col {
+  box-sizing: border-box;
+  width: var(--column-width);
+  margin-left: var(--column-start);
+}
+
+/* ============================== Head ==================================== */
+
+.wr-head {
+  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  @media (max-width: 720px) {
+    margin-top: 48px;
+  }
+}
+
+.wr-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  font-variation-settings: "ELSH" 0;
+  font-size: 48px;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+
+  @media (max-width: 720px) {
+    font-size: 36px;
+    line-height: 1.08;
+  }
+}
+
+.wr-meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+}
+
+/* ============================== Body ==================================== */
+
+/* Full width, so a bleed figure can leave the column; everything else sits
+   in it. Vertical margins only below, so none undoes the column's. */
+.wr-body {
+  margin-top: 40px;
+  color: var(--color-ink-soft);
+
+  & > * {
+    box-sizing: border-box;
+    width: var(--column-width);
+    margin-left: var(--column-start);
+  }
+
+  & > :first-child {
+    margin-top: 0;
+  }
+
+  /* The standfirst, one emphasised paragraph at the top. The site draws no
+     synthetic italic (`font-synthesis: none`), so it reads quieter instead. */
+  & > p:first-child:has(> em:only-child) {
+    color: var(--color-ink-quiet);
+  }
+
+  & p {
+    margin-block: 0 1em;
+  }
+
+  & h2 {
+    margin-block: 56px 14px;
+    font-size: var(--text-page);
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  & :where(ol, ul) {
+    margin-block: 0 1em;
+    padding-left: 1.4em;
+  }
+
+  /* The reset draws no markers; a post's lists keep theirs. */
+  & ol {
+    list-style: decimal;
+  }
+
+  & ul {
+    list-style: disc;
+  }
+
+  & li::marker {
+    color: var(--color-muted);
+  }
+
+  & li + li {
+    margin-top: 0.3em;
+  }
+
+  & em {
+    font-family: "Geist Post Italic", var(--font-sans);
+    font-style: italic;
+  }
+
+  /* `<u>`: one clause the author underlines for weight, not a link. */
+  & u {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-ink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+    text-decoration-skip-ink: auto;
+    color: var(--color-ink);
+  }
+
+  & strong {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  /* A quote (the agents' log entry in the nauvid post): a card on the wash
+     with an ink rule at its edge, the words in Geist Serif at the
+     testimonials' size, so it reads as someone else's voice. The site has
+     one light theme. */
+  & blockquote {
+    margin-block: 40px;
+    padding: 28px 32px 28px 30px;
+    border-left: 3px solid var(--color-ink);
+    background: var(--color-wash);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis: none;
+    font-size: var(--fs-23);
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    color: var(--color-ink);
+
+    & p {
+      margin-block: 0 0.6em;
+    }
+
+    & p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Code inside a quote stays mono, a step smaller than the serif. */
+    & code {
+      font-size: 0.78em;
+      background: var(--color-wash-strong);
+    }
+
+    @media (max-width: 720px) {
+      margin-block: 32px;
+      padding: 20px 20px 20px 18px;
+      font-size: var(--fs-19);
+    }
+  }
+
+  & code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    padding: 0.1em 0.3em;
+    background: var(--color-wash);
+    color: var(--color-ink);
+  }
+
+  & hr {
+    margin-block: 40px;
+    border: 0;
+    border-top: 1px solid var(--color-rule);
+  }
+}
+
+/* Links in the text: underlined like every link in running text. */
+.wr-a {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-underline);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ============================== Media =================================== */
+/* No rounded corners anywhere in the writing section (owner, 6 Dec 2026:
+   "we will never, ever use rounded borders"): figures, the empty
+   `MediaSlot` stand-in, thumbnails, quotes, code, draft notes. */
+
+.wr-figure [data-media-slot] {
+  border-radius: 0;
+}
+
+.wr-body > .wr-figure {
+  margin-block: 32px;
+}
+
+/* `narrow`: 480px at most, on the text's left edge. */
+.wr-body > .wr-figure--narrow {
+  width: min(480px, var(--column-width));
+}
+
+/* `bleed`: wider than the text, up to the story pages' wide frame
+   (min(1316px, 100% - 48px), centred); edge to edge on phones. */
+.wr-body > .wr-figure--bleed {
+  width: min(1316px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  margin-block: 48px;
+
+  @media (max-width: 720px) {
+    width: 100%;
+    margin-block: 32px;
+  }
+}
+
+.wr-figure__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--color-tile);
+}
+
+/* `NauvidEmbed`: a live nauvid design, square corners like everything here. */
+.wr-nv__frame {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--color-rule, rgba(0, 0, 0, 0.12));
+  background: var(--color-tile);
+}
+
+.wr-nv__iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+.wr-nv__cap {
+  margin-top: 10px;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* ============================== Draft =================================== */
+/* The owner's open slots (`Draft`): only in a post that is not out yet. */
+
+.wr-draft {
+  margin: 24px 0;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px dashed var(--color-muted);
+  background: var(--color-wash);
+}
+
+.wr-draft__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.wr-draft__text {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-ink-quiet);
+
+  /* MDX wraps a slot written over several lines in a paragraph. */
+  & p {
+    margin: 0;
+  }
+}
+
+/* ============================== Hub ===================================== */
+/* `/writing`: one hairline row per post, newest first. */
+
+/* The sheet recedes as the footer comes in (`page-sheet-recede`,
+   app/styles/shell.css), which starts the moment the footer's top enters
+   the screen. With only a few posts the hub is shorter than a screen, so
+   the footer showed at load and the sheet was already scaled down. The
+   sheet takes at least the screen's height, so the footer starts below
+   the fold and the sheet recedes only when the reader scrolls to it, as
+   on every longer page (owner, 6 Dec 2026). The sheet's rounded foot
+   (`--radius-page`) goes below the fold too, so the first screen is all
+   paper. */
+[data-page-sheet]:has(.wr-list) {
+  min-height: calc(100dvh + var(--radius-page));
+}
+
+.wr-list {
+  list-style: none;
+  margin-top: 48px;
+  margin-bottom: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+/* The thumbnail beside the text; on phones, above it. */
+.wr-item {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 28px 0;
+  border-top: 1px solid var(--color-rule);
+
+  &:not(:has(.wr-thumb)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+.wr-item__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wr-thumb {
+  position: relative;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  background: var(--color-tile);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+
+.wr-thumb__img {
+  object-fit: cover;
+}
+
+.wr-item__title {
+  margin: 0;
+  font-size: var(--text-page);
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.wr-item__link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-underline);
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: currentColor;
+  }
+}
+
+.wr-item__line {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+/* ============================ Icon links ================================ */
+/* `IconLink`: the favicon inside the link, as `.cs-link-a` on a story. */
+
+.wr-body .wr-ilink {
+  display: inline;
+  color: var(--color-ink);
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.wr-ilink__icon {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+
+/* ============================ Mark embed ================================ */
+/* `MarkEmbed`: a link card, the product's mark moving on the wash. */
+
+.wr-body > .wr-embed {
+  margin-block: 32px;
+}
+
+.wr-embed {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0;
+  border: 1px solid var(--color-rule);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: border-color var(--duration-fast) ease;
+
+  &:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+.wr-embed__mark {
+  position: relative;
+  flex: none;
+  width: 120px;
+  height: 120px;
+  background: var(--color-wash);
+}
+
+.wr-embed__video,
+.wr-embed__still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wr-embed__still {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-embed__video {
+    display: none;
+  }
+
+  .wr-embed__still {
+    display: block;
+  }
+}
+
+.wr-embed__text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-size: var(--text-page);
+  font-weight: 500;
+}
+/* `RobotMarks`: nauvid's live 3D mark, a few states in a row; two by two on a
+   phone. Square, like everything here. */
+.wr-robots__row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--color-rule);
+  background: var(--color-rule);
+}
+.wr-robots__cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 8px 14px;
+  background: var(--color-paper);
+}
+.wr-robots__cell canvas { display: block; border-radius: 0; }
+.wr-robots__label {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  color: var(--color-muted, #6b6b6b);
+}
+@media (max-width: 560px) {
+  .wr-robots__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+

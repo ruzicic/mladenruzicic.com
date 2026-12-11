@@ -61,7 +61,7 @@ export const SITE: Site = parseOrThrow(
     },
     // One footer on every page (owner, 15 Nov 2026: "make footer consistent
     // across pages"): the ask line, the contact line, the newsletter, the
-    // same six links, and the station clock with the time in Ticino.
+    // same links, and the station clock with the time in Ticino.
     footer: {
       // The owner's two lines (15 Nov 2026): "happy to connect and meet new
       // people. if you're building sth and need help/advice, or you're based
@@ -100,6 +100,9 @@ export const SITE: Site = parseOrThrow(
       links: [
         { label: "Home", href: "/" },
         { label: "All work", href: "/work" },
+        // The posts (owner, 6 Dec 2026: "/writing is fine. prepare its
+        // root/hub page as well + footer link").
+        { label: "Writing", href: "/writing" },
         { label: "Mentoring", href: "/mentoring" },
         { label: "About", href: "/about" },
         // The CV (owner, 17 Nov 2026): the page, with its "Download PDF"

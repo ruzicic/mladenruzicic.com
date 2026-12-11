@@ -484,3 +484,4 @@ export function columnStills(
 export * from "./schema-base"
 export * from "./schema-products"
 export * from "./schema-pages"
+export * from "./schema-writing"

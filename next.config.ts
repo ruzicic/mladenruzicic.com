@@ -43,6 +43,8 @@ const TWINNED_PAGES = [
   "/",
   "/work",
   "/work/:slug",
+  "/writing",
+  "/writing/:slug",
   "/mentoring",
   "/about",
   "/cv",

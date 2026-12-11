@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next"
 
-import { getSite, getStories } from "@/lib/content"
+import { getPosts, getSite, getStories } from "@/lib/content"
 import { columnStills } from "@/lib/content/schema"
 import { LAST_UPDATED } from "@/lib/seo/markdown"
 
 /**
- * Real pages only, built from `content/`: the six pages and the nine stories.
+ * Real pages only, built from `content/`: the six pages, the nine stories
+ * and the posts (`content/writing/`).
  * Every other `/work/<slug>` 308s to `/work#<slug>` and `/uses` 308s to
  * `/about`, so none of them is listed. `lastModified` is a story's own
  * `updated` where it has one and the content date (`SITE.updated`) otherwise,
@@ -67,5 +68,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images: columnStills(entry.column).map((s) => `${site.url}${s.src}`),
   }))
 
-  return [...pages, ...stories]
+  const latest = getPosts()[0]
+  const hub: MetadataRoute.Sitemap = latest
+    ? [
+        {
+          url: `${site.url}/writing`,
+          changeFrequency: "monthly",
+          priority: 0.7,
+          lastModified: latest.updated ?? latest.date,
+        },
+      ]
+    : []
+
+  const posts: MetadataRoute.Sitemap = getPosts().map((post) => ({
+    url: `${site.url}/writing/${post.slug}`,
+    changeFrequency: "yearly",
+    priority: 0.7,
+    lastModified: post.updated ?? post.date,
+  }))
+
+  return [...pages, ...stories, ...hub, ...posts]
 }
