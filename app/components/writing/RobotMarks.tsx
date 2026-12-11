@@ -31,12 +31,23 @@ export function RobotMarks({
       s.remove()
     }
   }, [])
+  /* The script sizes each canvas only when it comes into view; until then a
+   * canvas is the browser's 300 by 150, wider than a cell on a phone. */
+  const px = Math.round(size * 1.5)
   return (
     <figure className="wr-figure wr-robots" aria-label="nauvid's mark, live, in a few of its states">
       <div className="wr-robots__row">
         {states.map((st) => (
           <div className="wr-robots__cell" key={st}>
-            <canvas data-mark3d data-size={size} data-state={st} aria-hidden="true" />
+            <canvas
+              data-mark3d
+              data-size={size}
+              data-state={st}
+              aria-hidden="true"
+              width={px}
+              height={px}
+              style={{ width: px, height: px }}
+            />
             <span className="wr-robots__label">{st}</span>
           </div>
         ))}
